@@ -3,24 +3,27 @@ import styles from './GamePage.module.css'
 /* -------------------- Loaders -------------------- */
 import bouncingCircles from '../../assets/loaders/bouncing-circles.svg'
 /* ------------------------- Hooks -------------------------------- */
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef, useCallback } from 'react'
 import { useParams } from 'react-router'
 import { useFetchData } from '../../hooks/useFetchData'
 /* -------------------- Context -------------------- */
 import { SceneDataContext } from '../../contexts/game-scene/SceneDataContext'
 import { GameSessionContext } from '../../contexts/game-session/GameSessionContext'
 /* -------------------- Components -------------------- */
+import Button from '../../components/core/button/Button'
 import GameHeader from '../../components/sections/game-header/GameHeader'
 import GameScene from '../../components/sections/game-scene/GameScene'
 import CharactersList from '../../components/core/characters/CharactersList'
 import Loader from '../../components/core/loader/Loader'
 import ErrorMessage from '../../components/core/error/ErrorMessage'
+import HowToPlay from '../../components/sections/game-play/HowToPlay'
 /* -------------------- Data -------------------- */
 import { ERROR_MESSAGES } from '../../data/errorMessages'
 
 const GamePage = () => {
   let { sceneId } = useParams()
   sceneId = Number(sceneId)
+  const howToRef = useRef(null)
 
   // Configure API
   const baseURL = import.meta.env.VITE_REACT_APP_API_URL
@@ -82,6 +85,13 @@ const GamePage = () => {
     fetchSessionData()
   }, [sceneId, sessionEndpoint])
 
+  // Function to handle jump link (button?)
+  const handleClick = useCallback(() => {
+    howToRef.current?.scrollIntoView({
+      behavior: 'smooth',
+    })
+  }, [howToRef])
+
   // Show loading spinner while fetching the data
   if (isLoading)
     return (
@@ -110,7 +120,7 @@ const GamePage = () => {
   const { title, difficulty, imageUrl, imageAlt, characters } = scene
   const sceneCharacters = characters.map((character) => character.character)
   const characterNames = sceneCharacters.map(
-    (sceneCharacter) => sceneCharacter.name,
+    (sceneCharacter) => sceneCharacter.name
   )
   const sessionId = sessionData?.id
 
@@ -134,15 +144,26 @@ const GamePage = () => {
           </div>
         )}
 
+        <Button className="howToBtn" onClick={handleClick}>
+          How to Play?
+        </Button>
+
         <SceneDataContext
           value={{ sceneId, imageUrl, imageAlt, sceneCharacters }}>
-          <GameSessionContext value={{ isActive, setIsActive, hasImgError, setHasImgError, sessionId }}>
+          <GameSessionContext
+            value={{
+              isActive,
+              setIsActive,
+              hasImgError,
+              setHasImgError,
+              sessionId,
+            }}>
             {/* Game image  */}
-            <GameScene
-              setErrorMsg={setErrorMsg}
-            />
+            <GameScene setErrorMsg={setErrorMsg} />
           </GameSessionContext>
         </SceneDataContext>
+
+        <HowToPlay howToRef={howToRef} />
       </div>
     </>
   )
