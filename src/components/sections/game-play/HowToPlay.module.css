@@ -1,0 +1,47 @@
+.howTo {
+  display: grid;
+  gap: clamp(
+    var(--space-12, 0.75rem),
+    0.214rem + 1.429vw,
+    var(--space-24, 1.5rem)
+  );
+}
+
+.sectionTitle {
+  font-size: clamp(
+    var(--space-18, 1.125rem),
+    0.857rem + 0.714vw,
+    var(--space-24, 1.5rem)
+  );
+}
+
+.subSection {
+  display: grid;
+  gap: clamp(var(--space-8, 0.5rem), 0.357rem + 0.714vw, var(--space-16, 1rem));
+}
+
+.subSectionTitle {
+  font-size: clamp(
+    var(--space-16, 1rem, 0.866rem) + 0.357vw,
+    var(--space-19, 1.188rem)
+  );
+}
+
+.instructions,
+.tips {
+  display: grid;
+  gap: clamp(
+    var(--space-4, 0.25rem),
+    0.071rem + 0.476vw,
+    var(--space-8, 0.5rem)
+  );
+}
+
+p,
+li {
+  font-size: clamp(
+    var(--space-14, 0.875rem),
+    0.786rem + 0.238vw,
+    var(--space-16, 1rem)
+  );
+}

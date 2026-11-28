@@ -9,7 +9,7 @@
     var(--space-16, 1rem);
   display: flex;
   flex-direction: column;
-  gap: clamp(var(--space-16, 1rem), 0.714rem + 1.429vw, var(--space-32, 2rem));
+  gap: clamp(var(--space-16, 1rem), -0.429rem + 3.81vw, var(--space-48, 3rem));
 }
 
 .errorBanner {
@@ -32,4 +32,10 @@
     0.571rem + 0.476vw,
     var(--space-16, 1rem)
   );
+}
+
+.gameSceneContainer {
+  display: grid;
+  gap: clamp(var(--space-8, 0.5rem), 0.357rem + 0.714vw, var(--space-16, 1rem));
+  justify-items: center;
 }

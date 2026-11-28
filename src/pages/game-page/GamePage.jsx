@@ -144,24 +144,25 @@ const GamePage = () => {
           </div>
         )}
 
-        <Button className="howToBtn" onClick={handleClick}>
-          How to Play?
-        </Button>
-
-        <SceneDataContext
-          value={{ sceneId, imageUrl, imageAlt, sceneCharacters }}>
-          <GameSessionContext
-            value={{
-              isActive,
-              setIsActive,
-              hasImgError,
-              setHasImgError,
-              sessionId,
-            }}>
-            {/* Game image  */}
-            <GameScene setErrorMsg={setErrorMsg} />
-          </GameSessionContext>
-        </SceneDataContext>
+        <div className={styles.gameSceneContainer}>
+          <Button className="howToBtn" onClick={handleClick}>
+            How to Play?
+          </Button>
+          <SceneDataContext
+            value={{ sceneId, imageUrl, imageAlt, sceneCharacters }}>
+            <GameSessionContext
+              value={{
+                isActive,
+                setIsActive,
+                hasImgError,
+                setHasImgError,
+                sessionId,
+              }}>
+              {/* Game image  */}
+              <GameScene setErrorMsg={setErrorMsg} />
+            </GameSessionContext>
+          </SceneDataContext>
+        </div>
 
         <HowToPlay howToRef={howToRef} />
       </div>
