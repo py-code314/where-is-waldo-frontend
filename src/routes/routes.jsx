@@ -3,12 +3,14 @@ import App from '../App'
 import Homepage from '../pages/home/Homepage'
 import DefaultMainLayout from '../components/layouts/main/DefaultMainLayout'
 import GamePage from '../pages/game-page/GamePage'
+import ErrorPage from '../pages/error/ErrorPage'
 
 /* Array of routes */
 const routes = [
   {
     path: '/',
     element: <App />,
+    errorElement: <ErrorPage />,
     children: [
       {
         path: '/',
