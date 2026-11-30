@@ -3,12 +3,13 @@ import styles from './GamePage.module.css'
 /* -------------------- Loaders -------------------- */
 import bouncingCircles from '../../assets/loaders/bouncing-circles.svg'
 /* ------------------------- Hooks -------------------------------- */
-import { useEffect, useState, useRef, useCallback } from 'react'
+import { useEffect, useState, useRef, useCallback, useContext } from 'react'
 import { useParams } from 'react-router'
 import { useFetchData } from '../../hooks/useFetchData'
 /* -------------------- Context -------------------- */
 import { SceneDataContext } from '../../contexts/game-scene/SceneDataContext'
 import { GameSessionContext } from '../../contexts/game-session/GameSessionContext'
+import { SessionIdContext } from '../../contexts/game-session/SessionIdContext'
 /* -------------------- Components -------------------- */
 import Button from '../../components/core/button/Button'
 import GameHeader from '../../components/sections/game-header/GameHeader'
@@ -24,6 +25,7 @@ const GamePage = () => {
   let { sceneId } = useParams()
   sceneId = Number(sceneId)
   const howToRef = useRef(null)
+  const {setSessionId} = useContext(SessionIdContext)
 
   // Configure API
   const baseURL = import.meta.env.VITE_REACT_APP_API_URL
@@ -34,7 +36,6 @@ const GamePage = () => {
   const { data, isLoading, error } = useFetchData(apiEndpoint)
 
   // State
-  const [sessionData, setSessionData] = useState(null)
   const [isActive, setIsActive] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
   const [hasImgError, setHasImgError] = useState(false)
@@ -70,7 +71,7 @@ const GamePage = () => {
           return
         }
 
-        setSessionData(data.sessionData)
+        setSessionId(data.sessionData.id)
         if (data.sessionData.status === 'ACTIVE') {
           setIsActive(true)
         }
@@ -83,7 +84,7 @@ const GamePage = () => {
       // }
     }
     fetchSessionData()
-  }, [sceneId, sessionEndpoint])
+  }, [sceneId, sessionEndpoint, setSessionId])
 
   // Function to handle jump link (button?)
   const handleClick = useCallback(() => {
@@ -122,7 +123,6 @@ const GamePage = () => {
   const characterNames = sceneCharacters.map(
     (sceneCharacter) => sceneCharacter.name
   )
-  const sessionId = sessionData?.id
 
   return (
     <>
@@ -156,7 +156,6 @@ const GamePage = () => {
                 setIsActive,
                 hasImgError,
                 setHasImgError,
-                sessionId,
               }}>
               {/* Game image  */}
               <GameScene setErrorMsg={setErrorMsg} />

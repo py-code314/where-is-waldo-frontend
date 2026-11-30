@@ -8,6 +8,7 @@ import { useEffect, useState, useRef, useContext, useCallback } from 'react'
 import { ResultContext } from '../../../contexts/game-scene/ResultContext.jsx'
 import { SceneDataContext } from '../../../contexts/game-scene/SceneDataContext.jsx'
 import { GameSessionContext } from '../../../contexts/game-session/GameSessionContext.jsx'
+import { SessionIdContext } from '../../../contexts/game-session/SessionIdContext.jsx'
 /* ------------------------- Components --------------------------- */
 import PopupMessage from '../../core/popup/PopupMessage'
 import Dropdown from '../../core/dropdown/Dropdown'
@@ -24,7 +25,9 @@ const GameScene = ({ setErrorMsg,  }) => {
   // Context
   const { setResult } = useContext(ResultContext)
   const { sceneId } = useContext(SceneDataContext)
-  const { isActive, setIsActive, hasImgError, sessionId } = useContext(GameSessionContext)
+  const { isActive, setIsActive, hasImgError, } = useContext(GameSessionContext)
+  const {sessionId} = useContext(SessionIdContext)
+  // console.log("🚀 ~ GameScene ~ sessionId:", sessionId)
 
   /* ----------------------- State -------------------------------- */
 
@@ -630,9 +633,11 @@ const GameScene = ({ setErrorMsg,  }) => {
   )
 
   /* Show success or fail message after player chooses a character */
+  console.log("🚀 ~ GameScene ~ sessionId:", sessionId)
   const handleCharacterClick = useCallback(
     async (characterId) => {
       // Validate click coordinated on backend and get character data and it's match status
+      console.log("🚀 ~ GameScene ~ sessionId:", sessionId)
       const data = await validateCharacterClick(
         characterId,
         sceneId,

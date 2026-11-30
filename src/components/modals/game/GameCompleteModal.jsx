@@ -10,6 +10,8 @@ import backIcon from '../../../assets/icons/icon-back.svg'
 import { useCallback, useContext, useRef, useState } from 'react'
 /* ---------------------- Context ------------------------------ */
 import { ResultContext } from '../../../contexts/game-scene/ResultContext'
+// import { GameSessionContext } from '../../../contexts/game-session/GameSessionContext.jsx'
+import { SessionIdContext } from '../../../contexts/game-session/SessionIdContext.jsx'
 /* ---------------------- Components ------------------------------ */
 import { Link } from 'react-router'
 import Button from '../../core/button/Button'
@@ -21,9 +23,17 @@ import {
 } from '../../../utils/index.js'
 
 const GameCompleteModal = ({ modalRef }) => {
+  // Context
+  const { sessionId } = useContext(SessionIdContext)
+  // console.log("🚀 ~ GameCompleteModal ~ sessionId:", sessionId)
   const { result } = useContext(ResultContext)
   const completionTime = Math.floor(result.duration / 1000)
   const nameInputRef = useRef(null)
+
+  // Configure API
+  const baseURL = import.meta.env.VITE_REACT_APP_API_URL
+  // const scoreEndpoint = `${baseURL}/sessions/abc/score`
+  const scoreEndpoint = `${baseURL}/sessions/${sessionId}/score`
 
   // Format completionTime and dateTime
   const formattedDuration = formatDuration(completionTime)
@@ -58,15 +68,34 @@ const GameCompleteModal = ({ modalRef }) => {
       setErrorMsgs('')
 
       const isValid = validateForm(formData, setValidFormData, setErrorMsgs)
+      // const isValid = true
 
-      // TODO: Send name to backend for saving
       if (isValid) {
         console.log('name is valid')
+        try {
+          const response = await fetch(scoreEndpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData),
+          })
+          console.log('🚀 ~ GameCompleteModal ~ response:', response)
+
+          const data = await response.json()
+          console.log('🚀 ~ validateCharacterClick ~ data:', data)
+
+          
+        } catch (err) {
+          console.error('System or Network Error:', err)
+
+          // setErrorMsg('Something went wrong. Please try again.')
+        }
       } else {
         console.log('name is empty')
       }
     },
-    [setErrorMsgs, formData, setValidFormData]
+    [setErrorMsgs, formData, setValidFormData, scoreEndpoint]
   )
 
   return (
@@ -99,7 +128,9 @@ const GameCompleteModal = ({ modalRef }) => {
             </div>
             <div className={styles.time}>
               <p className={styles.timeText}>Completion Time:</p>
-              <time className={styles.completionTime} dateTime={formattedDatetime}>
+              <time
+                className={styles.completionTime}
+                dateTime={formattedDatetime}>
                 {formattedDuration}
               </time>
             </div>

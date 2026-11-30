@@ -6,5 +6,4 @@ export const GameSessionContext = createContext({
   setIsActive: () => {},
   hasImgError: false,
   setHasImgError: () => { },
-  sessionId: 0,
 })
