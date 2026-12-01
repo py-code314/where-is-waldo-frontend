@@ -633,7 +633,7 @@ const GameScene = ({ setErrorMsg,  }) => {
   )
 
   /* Show success or fail message after player chooses a character */
-  console.log("🚀 ~ GameScene ~ sessionId:", sessionId)
+  // console.log("🚀 ~ GameScene ~ sessionId:", sessionId)
   const handleCharacterClick = useCallback(
     async (characterId) => {
       // Validate click coordinated on backend and get character data and it's match status

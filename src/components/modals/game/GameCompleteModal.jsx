@@ -21,6 +21,8 @@ import {
   formatDuration,
   validateForm,
 } from '../../../utils/index.js'
+/* -------------------- Data -------------------- */
+import { ERROR_MESSAGES } from '../../../data/errorMessages.js'
 
 const GameCompleteModal = ({ modalRef }) => {
   // Context
@@ -43,6 +45,7 @@ const GameCompleteModal = ({ modalRef }) => {
   const [formData, setFormData] = useState({ name: '' })
   const [validFormData, setValidFormData] = useState({ name: null })
   const [errorMsgs, setErrorMsgs] = useState({ name: '' })
+  const [submitErrorMsg, setSubmitErrorMsg] = useState('')
 
   /* Handler functions */
   // Close modal when 'Close' button inside the modal is clicked
@@ -85,11 +88,25 @@ const GameCompleteModal = ({ modalRef }) => {
           const data = await response.json()
           console.log('🚀 ~ validateCharacterClick ~ data:', data)
 
-          
+          if (!response.ok) {
+            const backendMsg =
+              Array.isArray(data?.errors) && data.errors.length > 0
+                ? data.errors[0].msg
+                : data?.errorCode
+            // console.log('🚀 ~ fetchSessionData ~ backendMsg:', backendMsg)
+            // User friendly error message
+            const errorMsg =
+              ERROR_MESSAGES[backendMsg] ||
+              'An unexpected error occurred. Please try again.'
+
+            setSubmitErrorMsg(errorMsg)
+
+            return
+          }
         } catch (err) {
           console.error('System or Network Error:', err)
 
-          // setErrorMsg('Something went wrong. Please try again.')
+          // setSubmitErrorMsg('Something went wrong. Please try again.')
         }
       } else {
         console.log('name is empty')
@@ -134,6 +151,14 @@ const GameCompleteModal = ({ modalRef }) => {
                 {formattedDuration}
               </time>
             </div>
+
+            {/* // TODO: Add styles  */}
+            {submitErrorMsg && (
+              <div className={styles.errorBanner}>
+                <p className={styles.errorMsg}>{submitErrorMsg}</p>
+              </div>
+            )}
+
             <div className={styles.subContent}>
               <form
                 className={styles.form}
