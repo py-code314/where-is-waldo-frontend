@@ -83,17 +83,17 @@ const GameCompleteModal = ({ modalRef }) => {
             },
             body: JSON.stringify(formData),
           })
-          console.log('🚀 ~ GameCompleteModal ~ response:', response)
+          // console.log('🚀 ~ GameCompleteModal ~ response:', response)
 
           const data = await response.json()
-          console.log('🚀 ~ validateCharacterClick ~ data:', data)
+          
 
           if (!response.ok) {
             const backendMsg =
               Array.isArray(data?.errors) && data.errors.length > 0
                 ? data.errors[0].msg
                 : data?.errorCode
-            // console.log('🚀 ~ fetchSessionData ~ backendMsg:', backendMsg)
+            
             // User friendly error message
             const errorMsg =
               ERROR_MESSAGES[backendMsg] ||
@@ -106,10 +106,8 @@ const GameCompleteModal = ({ modalRef }) => {
         } catch (err) {
           console.error('System or Network Error:', err)
 
-          // setSubmitErrorMsg('Something went wrong. Please try again.')
+          setSubmitErrorMsg('Something went wrong. Please try again.')
         }
-      } else {
-        console.log('name is empty')
       }
     },
     [setErrorMsgs, formData, setValidFormData, scoreEndpoint]
