@@ -7,9 +7,13 @@ export const ERROR_MESSAGES = {
   'Each session ID must be a positive integer.':
     'A technical error occurred. Please try again.',
   'Name is required.': 'Please enter your name.',
+  'Name must be between 2 and 20 characters length.':
+    'Your name should have at least 2 and not more than 20 characters. ',
   MISSING_FIELD: 'A technical error occurred. Please try again.',
   DATABASE_SCHEMA_ERROR: 'A technical error occurred. Please try again.',
   'Bad Input': 'We could not process the last click. Please try again.',
+  DUPLICATE_ENTRY: "This game's score has already been submitted.",
+  BAD_REQUEST: 'Please double check the URL and try again.',
 
   // Not found errors
   NOT_FOUND:
