@@ -19,12 +19,16 @@ export const useFetchData = (url) => {
         /* Catch 301, 400, 404, 403, 500, etc */
         if (!response.ok) {
           const errorData = await response.json()
+          // Show validation errors along with other backend errors
+          const isInvalidScene =
+            Array.isArray(errorData.errors) && errorData.errors.length > 0
+          const errorMsg = isInvalidScene ? "The scene you're trying to play doesn't exist. Choose a different game." : errorData.errorCode
           const error = new Error(
-            errorData.errorMsg || `HTTP error: Status ${response.status}`,
+            errorMsg || `HTTP error: Status ${response.status}`,
           )
           error.status = response.status
-          error.errorCode = errorData.errorCode
-          error.title = errorData.errorTitle
+          error.errorCode = isInvalidScene ? 'NOT_FOUND' : errorData.errorCode
+          error.title = isInvalidScene ? 'Scene Not Found' : errorData.errorTitle
 
           throw error
         }
