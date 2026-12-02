@@ -146,7 +146,7 @@ const GamePage = () => {
 
         <div className={styles.gameSceneContainer}>
           <Button className="howToBtn" onClick={handleClick}>
-            How to Play?
+            <span className={styles.thinkingEmoji}>🤔</span>How to Play?
           </Button>
           <SceneDataContext
             value={{ sceneId, imageUrl, imageAlt, sceneCharacters }}>

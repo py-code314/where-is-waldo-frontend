@@ -123,6 +123,15 @@
   font-weight: 600;
   color: var(--clr-white, white);
   align-self: center;
+
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Styles for thinking emoji */
+.howToBtn span {
+  font-size: clamp(0.875rem, 0.804rem + 0.357vw, 1.125rem);
 }
 
 /* Mobile styles */
