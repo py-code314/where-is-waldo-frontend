@@ -6,5 +6,5 @@
 
 .main {
   flex: 1;
-  background-color: var(--clr-gray-2);
+  background-color: var(--clr-gray-2, whitesmoke);
 }

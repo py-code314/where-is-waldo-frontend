@@ -247,3 +247,17 @@
   height: clamp(var(--space-14, 0.875rem), 0.607rem + 0.714vw, var(--space-20, 1.25rem));
 
 }
+
+.errorBanner {
+  background-color: var(--clr-gray-2, whitesmoke);
+  padding: clamp(var(--space-8, 0.5rem), 0.357rem + 0.714vw, var(--space-16, 1rem));
+  border-radius: var(--radius-5, 00.3125rem);
+  text-align: center;
+}
+
+.errorMsg {
+  color: var(--clr-accent-5, crimson);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(var(--space-12, 0.75rem), 0.679rem + 0.357vw, var(--space-16, 1rem));
+}

@@ -86,14 +86,13 @@ const GameCompleteModal = ({ modalRef }) => {
           // console.log('🚀 ~ GameCompleteModal ~ response:', response)
 
           const data = await response.json()
-          
 
           if (!response.ok) {
             const backendMsg =
               Array.isArray(data?.errors) && data.errors.length > 0
                 ? data.errors[0].msg
                 : data?.errorCode
-            
+
             // User friendly error message
             const errorMsg =
               ERROR_MESSAGES[backendMsg] ||
@@ -150,7 +149,6 @@ const GameCompleteModal = ({ modalRef }) => {
               </time>
             </div>
 
-            {/* // TODO: Add styles  */}
             {submitErrorMsg && (
               <div className={styles.errorBanner}>
                 <p className={styles.errorMsg}>{submitErrorMsg}</p>
