@@ -22,7 +22,7 @@ const ErrorMessage = ({ error }) => {
             />
           </div>
           {/* Show error info */}
-          <div>
+          <div className={styles.errorInfo}>
             <p className={styles.errorStatus}>{error.status}</p>
             <p className={styles.errorTitle}>{error.title}</p>
           </div>

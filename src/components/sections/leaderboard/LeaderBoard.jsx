@@ -1,11 +1,14 @@
 /* -------------------- Styles -------------------- */
-import styles from './Leaderboard.module.css'
+import styles from './LeaderBoard.module.css'
+/* -------------------- Loaders -------------------- */
+import bouncingCircles from '../../../assets/loaders/bouncing-circles.svg'
 /* ------------------------- Hooks -------------------------------- */
 // import { useEffect, useState, useRef, useCallback, useContext } from 'react'
 import { useParams } from 'react-router'
 import { useFetchData } from '../../../hooks/useFetchData'
 /* -------------------- Components -------------------- */
 import ErrorMessage from '../../core/error/ErrorMessage'
+import Loader from '../../core/loader/Loader'
 /* ------------------------- Functions -------------------------------- */
 import { format } from 'date-fns'
 import { formatDuration } from '../../../utils'
@@ -24,37 +27,27 @@ const LeaderBoard = () => {
   // console.log("🚀 ~ LeaderBoard ~ error:", error)
   // console.log('🚀 ~ LeaderBoard ~ data:', data)
 
-  // Show loading spinner while fetching the data
-  if (isLoading)
-    return (
-      <div className={styles.gamePage}>
-        {/* <Loader
-          className="loader"
-          imgClassName="bouncingCircles"
-          src={bouncingCircles}
-          width={70}
-          height={70}
-        /> */}
-        Loading...
-      </div>
-    )
-
-  // Show error message upon failure to fetch the data
-  if (error)
-    return (
-      <div className={styles.gamePage}>
-        <ErrorMessage error={error} />
-      </div>
-    )
-
-  const { rankedTopScores } = data
-  // console.log("🚀 ~ LeaderBoard ~ rankedTopScores:", rankedTopScores)
 
   return (
     <>
-      <div>
-        <h2>Leaderboard</h2>
-        {rankedTopScores.length > 0 && (
+      <div className={styles.leaderboard}>
+        <h2 className={styles.sectionTitle}>Leaderboard</h2>
+
+        {/* Show loading spinner while fetching the data */}
+        {isLoading && (
+          <Loader
+            className="loader"
+            imgClassName="bouncingCircles"
+            src={bouncingCircles}
+            width={70}
+            height={70}
+          />
+        )}
+
+        {/* Show error message if data fetch fails */}
+        {error && <ErrorMessage error={error} />}
+
+        {data?.rankedTopScores.length > 0 && (
           <table>
             <thead>
               <tr>
@@ -65,11 +58,10 @@ const LeaderBoard = () => {
               </tr>
             </thead>
             <tbody>
-              {rankedTopScores.map((topScore) => (
+              {data.rankedTopScores.map((topScore) => (
                 <tr key={topScore.id}>
                   <td>{topScore.rank}</td>
                   <td>{topScore.player?.name}</td>
-                  {/* <td>{topScore.duration}</td> */}
                   <td>
                     {formatDuration(Math.floor(topScore.duration / 1000))}
                   </td>

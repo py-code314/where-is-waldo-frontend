@@ -1,0 +1,24 @@
+.leaderboard {
+  max-width: 70%;
+  margin: auto;
+  display: grid;
+  gap: var(--space-16, 1rem);
+}
+
+.sectionTitle {
+  text-align: center;
+  font-size: clamp(
+    var(--fs-20, 1.25rem),
+    1.036rem + 1.071vw,
+    var(--fs-32, 2rem)
+  );
+  /* Apply gradient color to section title */
+  background: linear-gradient(
+    90deg,
+    rgba(223, 13, 2, 1) 0%,
+    rgba(124, 2, 11, 1) 100%
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+}
