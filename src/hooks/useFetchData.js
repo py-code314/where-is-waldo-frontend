@@ -22,7 +22,9 @@ export const useFetchData = (url) => {
           // Show validation errors along with other backend errors
           const isInvalidScene =
             Array.isArray(errorData.errors) && errorData.errors.length > 0
-          const errorMsg = isInvalidScene ? "The scene you're trying to play doesn't exist. Choose a different game." : errorData.errorCode
+          const errorMsg = isInvalidScene
+            ? "The scene you're trying to play doesn't exist. Choose a different game."
+            : errorData.errorMsg
           const error = new Error(
             errorMsg || `HTTP error: Status ${response.status}`,
           )

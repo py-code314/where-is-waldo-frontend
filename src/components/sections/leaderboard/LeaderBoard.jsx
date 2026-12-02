@@ -4,6 +4,8 @@ import styles from './Leaderboard.module.css'
 // import { useEffect, useState, useRef, useCallback, useContext } from 'react'
 import { useParams } from 'react-router'
 import { useFetchData } from '../../../hooks/useFetchData'
+/* -------------------- Components -------------------- */
+import ErrorMessage from '../../core/error/ErrorMessage'
 /* ------------------------- Functions -------------------------------- */
 import { format } from 'date-fns'
 import { formatDuration } from '../../../utils'
@@ -19,6 +21,7 @@ const LeaderBoard = () => {
 
   // Get scenes data
   let { data, isLoading, error } = useFetchData(leaderBoardEndpoint)
+  // console.log("🚀 ~ LeaderBoard ~ error:", error)
   // console.log('🚀 ~ LeaderBoard ~ data:', data)
 
   // Show loading spinner while fetching the data
@@ -33,6 +36,14 @@ const LeaderBoard = () => {
           height={70}
         /> */}
         Loading...
+      </div>
+    )
+
+  // Show error message upon failure to fetch the data
+  if (error)
+    return (
+      <div className={styles.gamePage}>
+        <ErrorMessage error={error} />
       </div>
     )
 
