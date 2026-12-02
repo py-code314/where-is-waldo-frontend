@@ -291,6 +291,7 @@ a {
   --fs-14: calc(var(--font-base-unit) * 3.5);
   --fs-15: calc(var(--font-base-unit) * 3.75);
   --fs-16: calc(var(--font-base-unit) * 4);
+  --fs-17: calc(var(--font-base-unit) * 4.25);
   --fs-18: calc(var(--font-base-unit) * 4.5);
   --fs-20: calc(var(--font-base-unit) * 5);
   --fs-22: calc(var(--font-base-unit) * 5.5);
