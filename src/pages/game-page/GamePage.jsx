@@ -18,6 +18,7 @@ import CharactersList from '../../components/core/characters/CharactersList'
 import Loader from '../../components/core/loader/Loader'
 import ErrorMessage from '../../components/core/error/ErrorMessage'
 import HowToPlay from '../../components/sections/game-play/HowToPlay'
+import LeaderBoard from '../../components/sections/leaderboard/LeaderBoard'
 /* -------------------- Data -------------------- */
 import { ERROR_MESSAGES } from '../../data/errorMessages'
 
@@ -164,6 +165,8 @@ const GamePage = () => {
         </div>
 
         <HowToPlay howToRef={howToRef} />
+
+        <LeaderBoard/>
       </div>
     </>
   )

@@ -8,11 +8,12 @@
     "build": "vite build",
     "lint": "eslint .",
     "lint:fix": "npx eslint . --fix",
-     "prettier": "prettier --check .",
+    "prettier": "prettier --check .",
     "prettier:fix": "prettier --write .",
     "preview": "vite preview"
   },
   "dependencies": {
+    "date-fns": "^4.4.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router": "^8.4.0"
