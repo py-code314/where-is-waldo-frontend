@@ -86,6 +86,7 @@ const GameCompleteModal = ({ modalRef }) => {
           // console.log('🚀 ~ GameCompleteModal ~ response:', response)
 
           const data = await response.json()
+          console.log("🚀 ~ GameCompleteModal ~ data:", data)
 
           if (!response.ok) {
             const backendMsg =
@@ -102,6 +103,12 @@ const GameCompleteModal = ({ modalRef }) => {
 
             return
           }
+
+          // Close modal if score is successfully submitted
+          if (data.success) {
+            const modal = modalRef.current
+            modal.close()
+          }
         } catch (err) {
           console.error('System or Network Error:', err)
 
@@ -109,7 +116,7 @@ const GameCompleteModal = ({ modalRef }) => {
         }
       }
     },
-    [setErrorMsgs, formData, setValidFormData, scoreEndpoint]
+    [setErrorMsgs, formData, setValidFormData, scoreEndpoint, modalRef]
   )
 
   return (
