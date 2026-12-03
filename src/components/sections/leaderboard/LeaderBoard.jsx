@@ -28,6 +28,7 @@ const LeaderBoard = () => {
   // console.log('🚀 ~ LeaderBoard ~ data:', data)
 
 
+
   return (
     <>
       <div className={styles.leaderboard}>
@@ -47,8 +48,8 @@ const LeaderBoard = () => {
         {/* Show error message if data fetch fails */}
         {error && <ErrorMessage error={error} />}
 
-        {data?.rankedTopScores.length > 0 && (
-          <table>
+        {data?.rankedTopScores.length > 0 ? (
+          <table className={styles.table}>
             <thead>
               <tr>
                 <th>Rank</th>
@@ -59,8 +60,8 @@ const LeaderBoard = () => {
             </thead>
             <tbody>
               {data.rankedTopScores.map((topScore) => (
-                <tr key={topScore.id}>
-                  <td>{topScore.rank}</td>
+                <tr key={topScore.id} className={styles.row}>
+                  <td className={styles.rank}>{topScore.rank}</td>
                   <td>{topScore.player?.name}</td>
                   <td>
                     {formatDuration(Math.floor(topScore.duration / 1000))}
@@ -70,7 +71,7 @@ const LeaderBoard = () => {
               ))}
             </tbody>
           </table>
-        )}
+        ) : <p className={styles.leaderboardText}>No scores to show yet. Start playing to add to the Leaderboard.</p>}
       </div>
     </>
   )

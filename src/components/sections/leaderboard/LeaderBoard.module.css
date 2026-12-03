@@ -1,12 +1,22 @@
 .leaderboard {
-  max-width: 70%;
+  width: 70%;
   margin: auto;
   display: grid;
-  gap: var(--space-16, 1rem);
+  gap: clamp(var(--space-8, 0.5rem), 0.357rem + 0.714vw, var(--space-16, 1rem));
+  background-color: var(--clr-white, white);
+  padding: clamp(
+      var(--space-8, 0.5rem),
+      0.071rem + 2.143vw,
+      var(--space-32, 2rem)
+    )
+    clamp(var(--space-4, 0.25rem), -0.25rem + 2.5vw, var(--space-32, 2rem));
+  box-shadow: var(--shadow-3, rgba(0, 0, 0, 0.16) 0px 1px 4px);
+  border-radius: var(--radius-5, 00.3125rem);
+  text-align: center;
 }
 
 .sectionTitle {
-  text-align: center;
+  /* text-align: center; */
   font-size: clamp(
     var(--fs-20, 1.25rem),
     1.036rem + 1.071vw,
@@ -15,10 +25,70 @@
   /* Apply gradient color to section title */
   background: linear-gradient(
     90deg,
-    rgba(223, 13, 2, 1) 0%,
-    rgba(124, 2, 11, 1) 100%
+    hsl(3deg 86% 54%) 0%,
+    hsl(3deg 85% 53%) 18%,
+    hsl(3deg 83% 51%) 26%,
+    hsl(3deg 83% 50%) 33%,
+    hsl(3deg 87% 48%) 39%,
+    hsl(3deg 92% 46%) 44%,
+    hsl(3deg 98% 44%) 50%,
+    hsl(1deg 95% 42%) 56%,
+    hsl(359deg 95% 39%) 61%,
+    hsl(357deg 97% 35%) 67%,
+    hsl(356deg 98% 32%) 74%,
+    hsl(356deg 99% 29%) 82%,
+    hsl(355deg 99% 26%) 100%
   );
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
 
+/* Add border-collapse for row border-bottom to take effect */
+.table {
+  border-collapse: collapse;
+}
+
+th {
+  background-color: var(--clr-gray-2, whitesmoke);
+}
+
+th,
+td {
+  text-align: center;
+  font-size: clamp(
+    var(--fs-14, 0.875rem),
+    0.839rem + 0.179vw,
+    var(--fs-16, 1rem)
+  );
+  padding: clamp(
+    var(--space-5, 0.313rem),
+    0.223rem + 0.446vw,
+    var(--space-10, 0.625rem)
+  );
+}
+
+.row:not(:last-child) {
+  border-block-end: 0.1px solid var(--clr-black, black);
+}
+
+.rank {
+  font-weight: 600;
+}
+
+.leaderboardText {
+  font-size: clamp(
+    var(--fs-14, 0.875rem),
+    0.839rem + 0.179vw,
+    var(--fs-16, 1rem)
+  );
+}
+
+@media (max-width: 37.5rem /* 600px  */) {
+  .leaderboard {
+    width: 100%;
+  }
+
+  .table {
+    margin-block-start: 0;
+  }
 }
