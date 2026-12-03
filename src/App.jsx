@@ -7,6 +7,7 @@ import { useOnClickOutside } from './hooks/useClick'
 import { ResultContext } from './contexts/game-scene/ResultContext'
 import { NavbarContext } from './contexts/navbar/NavbarContext'
 import { SessionIdContext } from './contexts/game-session/SessionIdContext'
+import { ScoreContext } from './contexts/game-session/ScoreContext'
 /* -------------------- Components -------------------- */
 import { Outlet } from 'react-router'
 import Header from './components/layouts/header/Header'
@@ -26,14 +27,16 @@ function App() {
   })
   // console.log("🚀 ~ App ~ result:", result)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-const [sessionId, setSessionId] = useState(0)
+  const [sessionId, setSessionId] = useState(0)
+  const [isNewScore, setIsNewScore] = useState(false)
+
+
   // Ref
   const navbarRef = useRef(null)
   const modalRef = useRef(null)
 
   // Close menu if clicked outside of Navbar
   useOnClickOutside(navbarRef, () => setIsMenuOpen(false))
-
 
   // Show and close modal based on result from backend
   useEffect(() => {
@@ -54,9 +57,11 @@ const [sessionId, setSessionId] = useState(0)
           <Header />
         </NavbarContext>
 
-        <SessionIdContext value={{sessionId, setSessionId}}>
+        <SessionIdContext value={{ sessionId, setSessionId }}>
           <ResultContext value={{ result, setResult }}>
-            <Outlet />
+            <ScoreContext value={{ isNewScore }}>
+              <Outlet />
+            </ScoreContext>
           </ResultContext>
         </SessionIdContext>
 
@@ -65,8 +70,10 @@ const [sessionId, setSessionId] = useState(0)
 
       <SessionIdContext value={{ sessionId }}>
         <ResultContext value={{ result }}>
-          {/* Game over modal  */}
-          <GameCompleteModal modalRef={modalRef} />
+          <ScoreContext value={{setIsNewScore}}>
+            {/* Game over modal  */}
+            <GameCompleteModal modalRef={modalRef} />
+          </ScoreContext>
         </ResultContext>
       </SessionIdContext>
     </>

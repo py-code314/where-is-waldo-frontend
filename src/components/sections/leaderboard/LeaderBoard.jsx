@@ -3,9 +3,11 @@ import styles from './LeaderBoard.module.css'
 /* -------------------- Loaders -------------------- */
 import bouncingCircles from '../../../assets/loaders/bouncing-circles.svg'
 /* ------------------------- Hooks -------------------------------- */
-// import { useEffect, useState, useRef, useCallback, useContext } from 'react'
+import { useContext } from 'react'
 import { useParams } from 'react-router'
 import { useFetchData } from '../../../hooks/useFetchData'
+/* -------------------- Context -------------------- */
+import { ScoreContext } from '../../../contexts/game-session/ScoreContext'
 /* -------------------- Components -------------------- */
 import ErrorMessage from '../../core/error/ErrorMessage'
 import Loader from '../../core/loader/Loader'
@@ -18,12 +20,15 @@ const LeaderBoard = () => {
   let { sceneId } = useParams()
   sceneId = Number(sceneId)
 
+  // Context
+  const {isNewScore} = useContext(ScoreContext)
+
   // Configure API
   const baseURL = import.meta.env.VITE_REACT_APP_API_URL
   const leaderBoardEndpoint = `${baseURL}/scenes/${sceneId}/leaderboard`
 
   // Get scenes data
-  let { data, isLoading, error } = useFetchData(leaderBoardEndpoint)
+  let { data, isLoading, error } = useFetchData(leaderBoardEndpoint, {isNewScore})
   // console.log("🚀 ~ LeaderBoard ~ error:", error)
   // console.log('🚀 ~ LeaderBoard ~ data:', data)
 

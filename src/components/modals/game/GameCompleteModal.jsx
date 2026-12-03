@@ -12,6 +12,7 @@ import { useCallback, useContext, useRef, useState } from 'react'
 import { ResultContext } from '../../../contexts/game-scene/ResultContext'
 // import { GameSessionContext } from '../../../contexts/game-session/GameSessionContext.jsx'
 import { SessionIdContext } from '../../../contexts/game-session/SessionIdContext.jsx'
+import { ScoreContext } from '../../../contexts/game-session/ScoreContext.jsx'
 /* ---------------------- Components ------------------------------ */
 import { Link } from 'react-router'
 import Button from '../../core/button/Button'
@@ -31,6 +32,7 @@ const GameCompleteModal = ({ modalRef }) => {
   const { result } = useContext(ResultContext)
   const completionTime = Math.floor(result.duration / 1000)
   const nameInputRef = useRef(null)
+  const { setIsNewScore } = useContext(ScoreContext)
 
   // Configure API
   const baseURL = import.meta.env.VITE_REACT_APP_API_URL
@@ -86,7 +88,7 @@ const GameCompleteModal = ({ modalRef }) => {
           // console.log('🚀 ~ GameCompleteModal ~ response:', response)
 
           const data = await response.json()
-          console.log("🚀 ~ GameCompleteModal ~ data:", data)
+          console.log('🚀 ~ GameCompleteModal ~ data:', data)
 
           if (!response.ok) {
             const backendMsg =
@@ -108,6 +110,8 @@ const GameCompleteModal = ({ modalRef }) => {
           if (data.success) {
             const modal = modalRef.current
             modal.close()
+
+            setIsNewScore(true)
           }
         } catch (err) {
           console.error('System or Network Error:', err)
@@ -116,7 +120,14 @@ const GameCompleteModal = ({ modalRef }) => {
         }
       }
     },
-    [setErrorMsgs, formData, setValidFormData, scoreEndpoint, modalRef]
+    [
+      setErrorMsgs,
+      formData,
+      setValidFormData,
+      scoreEndpoint,
+      modalRef,
+      setIsNewScore,
+    ]
   )
 
   return (

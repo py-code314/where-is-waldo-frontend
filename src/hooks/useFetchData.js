@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 
-export const useFetchData = (url) => {
+export const useFetchData = (url, options = {}) => {
+  // Refetch data if value changes
+  const {isNewScore} = options
   const [isLoading, setIsLoading] = useState(true)
   const [data, setData] = useState(null)
   const [error, setError] = useState(null)
@@ -26,11 +28,13 @@ export const useFetchData = (url) => {
             ? "The scene you're trying to play doesn't exist. Choose a different game."
             : errorData.errorMsg
           const error = new Error(
-            errorMsg || `HTTP error: Status ${response.status}`,
+            errorMsg || `HTTP error: Status ${response.status}`
           )
           error.status = response.status
           error.errorCode = isInvalidScene ? 'NOT_FOUND' : errorData.errorCode
-          error.title = isInvalidScene ? 'Scene Not Found' : errorData.errorTitle
+          error.title = isInvalidScene
+            ? 'Scene Not Found'
+            : errorData.errorTitle
 
           throw error
         }
@@ -62,7 +66,7 @@ export const useFetchData = (url) => {
     fetchData()
 
     return () => controller.abort()
-  }, [url])
+  }, [url, isNewScore])
 
   return { isLoading, data, error }
 }
