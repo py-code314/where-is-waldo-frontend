@@ -127,6 +127,9 @@
   display: flex;
   align-items: center;
   gap: 4px;
+
+  outline-color: var(--clr-accent-5, crimson);
+  outline-offset: 2px;
 }
 
 /* Styles for thinking emoji */
