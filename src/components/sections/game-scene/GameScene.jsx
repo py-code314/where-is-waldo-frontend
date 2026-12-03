@@ -2,8 +2,11 @@
 import styles from './GameScene.module.css'
 /* ------------------------- Icons -------------------------------- */
 import reloadIcon from '../../../assets/icons/icon-reload.svg'
+/* ------------------------- Sounds -------------------------------- */
+import applause from '../../../assets/sounds/applause.mp3'
 /* ------------------------- Hooks -------------------------------- */
 import { useEffect, useState, useRef, useContext, useCallback } from 'react'
+import useSound from 'use-sound'
 /* -------------------- Context -------------------- */
 import { ResultContext } from '../../../contexts/game-scene/ResultContext.jsx'
 import { SceneDataContext } from '../../../contexts/game-scene/SceneDataContext.jsx'
@@ -65,6 +68,8 @@ const GameScene = ({ setErrorMsg }) => {
   const dropdownRef = useRef(null)
   const targetRef = useRef(null)
   const popupRef = useRef(null)
+
+  const [play] = useSound(applause)
 
   /* Use refs to prevent unnecessary re-renders */
 
@@ -652,6 +657,8 @@ const GameScene = ({ setErrorMsg }) => {
         // Disable play (image clicks) if 'isGameOver' true
         if (data.isGameOver) {
           setIsActive(false)
+          // Play applause sound when the game is over
+          play()
         }
 
         const gameBoardRect = gameBoardRef.current.getBoundingClientRect()
