@@ -721,7 +721,7 @@ const GameScene = ({ setErrorMsg }) => {
       // Show popup message
       setIsOption(true)
     },
-    [imgClickCoords, sceneId, sessionId, setErrorMsg, setIsActive, setResult]
+    [imgClickCoords, sceneId, sessionId, setErrorMsg, setIsActive, setResult, play]
   )
 
   const handleRetry = useCallback(() => {

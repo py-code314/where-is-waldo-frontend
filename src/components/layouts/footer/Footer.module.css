@@ -17,10 +17,14 @@
   display: flex;
   justify-content: space-around;
   align-items: center;
+  font-weight: 500;
 }
 
-.footerItems {
+.footerList li {
   flex: 1;
+}
+
+.footerList ul {
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -43,7 +47,7 @@ hr {
 
 /* Tablet and mobile styles */
 @media (max-width: 37.5rem /* 600px  */) {
-  .footerItems {
+  .footerList ul {
     display: block;
   }
 }

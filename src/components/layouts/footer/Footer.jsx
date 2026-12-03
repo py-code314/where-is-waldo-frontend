@@ -9,18 +9,24 @@ const Footer = () => {
         {/* Footer list */}
 
         <ul className={styles.footerList}>
-          <div className={styles.footerItems}>
-            <li className={styles.footerItem}>Help</li>
-            <li className={styles.footerItem}>FAQ</li>
-          </div>
-          <div className={styles.footerItems}>
-            <li className={styles.footerItem}>About</li>
-            <li className={styles.footerItem}>Contact</li>
-          </div>
-          <div className={styles.footerItems}>
-            <li className={styles.footerItem}>Privacy</li>
-            <li className={styles.footerItem}>Disclaimer</li>
-          </div>
+          <li>
+            <ul>
+              <li className={styles.footerItem}>Help</li>
+              <li className={styles.footerItem}>FAQ</li>
+            </ul>
+          </li>
+          <li>
+            <ul>
+              <li className={styles.footerItem}>About</li>
+              <li className={styles.footerItem}>Contact</li>
+            </ul>
+          </li>
+          <li>
+            <ul>
+              <li className={styles.footerItem}>Privacy</li>
+              <li className={styles.footerItem}>Disclaimer</li>
+            </ul>
+          </li>
         </ul>
 
         {/* Divider  */}
