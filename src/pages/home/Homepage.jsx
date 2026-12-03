@@ -8,9 +8,9 @@ const Homepage = () => {
   return (
     <>
       <div className={styles.home}>
-        <div className={styles.main}>
+        <main className={styles.main}>
           <Outlet />
-        </div>
+        </main>
       </div>
     </>
   )
