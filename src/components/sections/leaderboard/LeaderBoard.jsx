@@ -7,7 +7,7 @@ import { useContext } from 'react'
 import { useParams } from 'react-router'
 import { useFetchData } from '../../../hooks/useFetchData'
 /* -------------------- Context -------------------- */
-import { ScoreContext } from '../../../contexts/game-session/ScoreContext'
+import { GameContext } from '../../../contexts/game/GameContext'
 /* -------------------- Components -------------------- */
 import ErrorMessage from '../../core/error/ErrorMessage'
 import Loader from '../../core/loader/Loader'
@@ -15,28 +15,27 @@ import Loader from '../../core/loader/Loader'
 import { format } from 'date-fns'
 import { formatDuration } from '../../../utils'
 
-// TODO: Rerender this component when form is submitted
 const LeaderBoard = () => {
   let { sceneId } = useParams()
   sceneId = Number(sceneId)
 
   // Context
-  const {isNewScore} = useContext(ScoreContext)
+  const { isNewScore, leaderBoardRef } = useContext(GameContext)
 
   // Configure API
   const baseURL = import.meta.env.VITE_REACT_APP_API_URL
   const leaderBoardEndpoint = `${baseURL}/scenes/${sceneId}/leaderboard`
 
   // Get scenes data
-  let { data, isLoading, error } = useFetchData(leaderBoardEndpoint, {isNewScore})
+  let { data, isLoading, error } = useFetchData(leaderBoardEndpoint, {
+    isNewScore,
+  })
   // console.log("🚀 ~ LeaderBoard ~ error:", error)
   // console.log('🚀 ~ LeaderBoard ~ data:', data)
 
-
-
   return (
     <>
-      <div className={styles.leaderboard}>
+      <div className={styles.leaderboard} ref={leaderBoardRef}>
         <h2 className={styles.sectionTitle}>Leaderboard</h2>
 
         {/* Show loading spinner while fetching the data */}
@@ -76,7 +75,11 @@ const LeaderBoard = () => {
               ))}
             </tbody>
           </table>
-        ) : <p className={styles.leaderboardText}>No scores to show yet. Start playing to add to the Leaderboard.</p>}
+        ) : (
+          <p className={styles.leaderboardText}>
+            No scores to show yet. Start playing to add to the Leaderboard.
+          </p>
+        )}
       </div>
     </>
   )

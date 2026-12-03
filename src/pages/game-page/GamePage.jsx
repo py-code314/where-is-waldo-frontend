@@ -8,8 +8,8 @@ import { useParams } from 'react-router'
 import { useFetchData } from '../../hooks/useFetchData'
 /* -------------------- Context -------------------- */
 import { SceneDataContext } from '../../contexts/game-scene/SceneDataContext'
-import { GameSessionContext } from '../../contexts/game-session/GameSessionContext'
-import { SessionIdContext } from '../../contexts/game-session/SessionIdContext'
+import { GameSessionContext } from '../../contexts/game/GameSessionContext'
+import { GameContext } from '../../contexts/game/GameContext'
 /* -------------------- Components -------------------- */
 import Button from '../../components/core/button/Button'
 import GameHeader from '../../components/sections/game-header/GameHeader'
@@ -26,7 +26,7 @@ const GamePage = () => {
   let { sceneId } = useParams()
   sceneId = Number(sceneId)
   const howToRef = useRef(null)
-  const {setSessionId} = useContext(SessionIdContext)
+  const { setSessionId } = useContext(GameContext)
 
   // Configure API
   const baseURL = import.meta.env.VITE_REACT_APP_API_URL
@@ -166,7 +166,7 @@ const GamePage = () => {
 
         <HowToPlay howToRef={howToRef} />
 
-        <LeaderBoard/>
+        <LeaderBoard />
       </div>
     </>
   )

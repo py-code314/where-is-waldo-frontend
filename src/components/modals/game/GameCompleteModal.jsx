@@ -10,9 +10,7 @@ import backIcon from '../../../assets/icons/icon-back.svg'
 import { useCallback, useContext, useRef, useState } from 'react'
 /* ---------------------- Context ------------------------------ */
 import { ResultContext } from '../../../contexts/game-scene/ResultContext'
-// import { GameSessionContext } from '../../../contexts/game-session/GameSessionContext.jsx'
-import { SessionIdContext } from '../../../contexts/game-session/SessionIdContext.jsx'
-import { ScoreContext } from '../../../contexts/game-session/ScoreContext.jsx'
+import { GameContext } from '../../../contexts/game/GameContext.jsx'
 /* ---------------------- Components ------------------------------ */
 import { Link } from 'react-router'
 import Button from '../../core/button/Button'
@@ -27,12 +25,12 @@ import { ERROR_MESSAGES } from '../../../data/errorMessages.js'
 
 const GameCompleteModal = ({ modalRef }) => {
   // Context
-  const { sessionId } = useContext(SessionIdContext)
+  const { sessionId, setIsNewScore, leaderBoardRef } = useContext(GameContext)
   // console.log("🚀 ~ GameCompleteModal ~ sessionId:", sessionId)
   const { result } = useContext(ResultContext)
   const completionTime = Math.floor(result.duration / 1000)
   const nameInputRef = useRef(null)
-  const { setIsNewScore } = useContext(ScoreContext)
+  // const { setIsNewScore } = useContext(ScoreContext)
 
   // Configure API
   const baseURL = import.meta.env.VITE_REACT_APP_API_URL
@@ -106,12 +104,19 @@ const GameCompleteModal = ({ modalRef }) => {
             return
           }
 
+          
           // Close modal if score is successfully submitted
           if (data.success) {
             const modal = modalRef.current
             modal.close()
 
+            /* Changing state so that LeaderBoard component re-renders and the latest game score shows up in the list */
             setIsNewScore(true)
+
+            // Scroll to Leaderboard after successful submission
+            leaderBoardRef.current?.scrollIntoView({
+              behavior: 'smooth',
+            })
           }
         } catch (err) {
           console.error('System or Network Error:', err)
@@ -127,6 +132,7 @@ const GameCompleteModal = ({ modalRef }) => {
       scoreEndpoint,
       modalRef,
       setIsNewScore,
+      leaderBoardRef
     ]
   )
 

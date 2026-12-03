@@ -6,8 +6,7 @@ import { useOnClickOutside } from './hooks/useClick'
 /* -------------------- Context -------------------- */
 import { ResultContext } from './contexts/game-scene/ResultContext'
 import { NavbarContext } from './contexts/navbar/NavbarContext'
-import { SessionIdContext } from './contexts/game-session/SessionIdContext'
-import { ScoreContext } from './contexts/game-session/ScoreContext'
+import { GameContext } from './contexts/game/GameContext'
 /* -------------------- Components -------------------- */
 import { Outlet } from 'react-router'
 import Header from './components/layouts/header/Header'
@@ -25,15 +24,14 @@ function App() {
     isGameOver: false,
     duration: 0,
   })
-  // console.log("🚀 ~ App ~ result:", result)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [sessionId, setSessionId] = useState(0)
   const [isNewScore, setIsNewScore] = useState(false)
 
-
   // Ref
   const navbarRef = useRef(null)
   const modalRef = useRef(null)
+  const leaderBoardRef = useRef(null)
 
   // Close menu if clicked outside of Navbar
   useOnClickOutside(navbarRef, () => setIsMenuOpen(false))
@@ -57,25 +55,22 @@ function App() {
           <Header />
         </NavbarContext>
 
-        <SessionIdContext value={{ sessionId, setSessionId }}>
+        <GameContext
+          value={{ sessionId, setSessionId, isNewScore, leaderBoardRef }}>
           <ResultContext value={{ result, setResult }}>
-            <ScoreContext value={{ isNewScore }}>
-              <Outlet />
-            </ScoreContext>
+            <Outlet />
           </ResultContext>
-        </SessionIdContext>
+        </GameContext>
 
         <Footer />
       </div>
 
-      <SessionIdContext value={{ sessionId }}>
+      <GameContext value={{ sessionId, setIsNewScore, leaderBoardRef }}>
         <ResultContext value={{ result }}>
-          <ScoreContext value={{setIsNewScore}}>
-            {/* Game over modal  */}
-            <GameCompleteModal modalRef={modalRef} />
-          </ScoreContext>
+          {/* Game over modal  */}
+          <GameCompleteModal modalRef={modalRef} />
         </ResultContext>
-      </SessionIdContext>
+      </GameContext>
     </>
   )
 }

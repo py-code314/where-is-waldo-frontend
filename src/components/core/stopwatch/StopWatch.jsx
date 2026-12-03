@@ -6,13 +6,13 @@ import stopwatchIcon from '../../../assets/icons/icon-stopwatch.svg'
 import { useContext, useEffect, useState, useRef } from 'react'
 /* -------------------- Context -------------------- */
 import { ResultContext } from '../../../contexts/game-scene/ResultContext.jsx'
-import { GameSessionContext } from '../../../contexts/game-session/GameSessionContext.jsx'
+import { GameSessionContext } from '../../../contexts/game/GameSessionContext.jsx'
 /* -------------------- Functions -------------------- */
 import { formatDuration, formatDatetime } from '../../../utils/index.js'
 
 const StopWatch = () => {
   const { result } = useContext(ResultContext)
-  const {isActive, hasImgError} = useContext(GameSessionContext)
+  const { isActive, hasImgError } = useContext(GameSessionContext)
 
   const [time, setTime] = useState(0)
   const timeRef = useRef(0)

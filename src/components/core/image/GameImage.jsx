@@ -13,7 +13,7 @@ import styles from './GameImage.module.css'
 import { useCallback, useContext } from 'react'
 /* ------------------------- Context ------------------------------- */
 import { SceneDataContext } from '../../../contexts/game-scene/SceneDataContext'
-import { GameSessionContext } from '../../../contexts/game-session/GameSessionContext'
+import { GameSessionContext } from '../../../contexts/game/GameSessionContext'
 
 const GameImage = ({
   imgRef,
