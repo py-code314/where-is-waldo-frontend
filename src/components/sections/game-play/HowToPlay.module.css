@@ -1,13 +1,24 @@
 .howTo {
+  width: 90%;
+  margin: auto;
   display: grid;
   gap: clamp(
     var(--space-12, 0.75rem),
     0.214rem + 1.429vw,
     var(--space-24, 1.5rem)
   );
+  background-color: var(--clr-white, white);
+  padding: clamp(
+    var(--space-16, 1rem),
+    0.714rem + 1.429vw,
+    var(--space-32, 2rem)
+  );
+  box-shadow: var(--shadow-2, rgba(0, 0, 0, 0.16) 0px 1px 4px);
+  border-radius: var(--radius-5, 00.3125rem);
 }
 
 .sectionTitle {
+  text-align: center;
   font-size: clamp(
     var(--fs-20, 1.25rem),
     1.036rem + 1.071vw,
@@ -16,14 +27,26 @@
   /* Apply gradient color to section title */
   background: linear-gradient(
     90deg,
-    rgba(223, 13, 2, 1) 0%,
-    rgba(124, 2, 11, 1) 100%
+    hsl(3deg 86% 54%) 0%,
+    hsl(3deg 85% 53%) 18%,
+    hsl(3deg 83% 51%) 26%,
+    hsl(3deg 83% 50%) 33%,
+    hsl(3deg 87% 48%) 39%,
+    hsl(3deg 92% 46%) 44%,
+    hsl(3deg 98% 44%) 50%,
+    hsl(1deg 95% 42%) 56%,
+    hsl(359deg 95% 39%) 61%,
+    hsl(357deg 97% 35%) 67%,
+    hsl(356deg 98% 32%) 74%,
+    hsl(356deg 99% 29%) 82%,
+    hsl(355deg 99% 26%) 100%
   );
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .subTitle {
+  text-align: center;
   font-size: clamp(
     var(--fs-18, 1.125rem),
     1.018rem + 0.536vw,
@@ -56,4 +79,10 @@ li strong {
     0.902rem + 0.179vw,
     var(--fs-17, 1.063rem)
   );
+}
+
+@media (max-width: 37.5rem /* 600px  */) {
+  .howTo {
+    width: 100%;
+  }
 }
