@@ -4,7 +4,9 @@ import { createContext } from 'react'
 export const GameContext = createContext({
   sessionId: 0,
   isNewScore: false,
-  setIsNewScore: () => { },
+  setIsNewScore: () => {},
   leaderBoardRef: null,
   modalRef: null,
+  currentRank: 0,
+  setCurrentRank: () => {},
 })

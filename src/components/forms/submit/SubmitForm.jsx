@@ -18,7 +18,7 @@ const SubmitForm = ({ setSubmitErrorMsg }) => {
   // Ref
   const nameInputRef = useRef(null)
   // Context
-  const { sessionId, setIsNewScore, leaderBoardRef, modalRef } =
+  const { sessionId, setIsNewScore, leaderBoardRef, modalRef, setCurrentRank } =
     useContext(GameContext)
 
   // Configure API
@@ -86,6 +86,9 @@ const SubmitForm = ({ setSubmitErrorMsg }) => {
             /* Changing state so that LeaderBoard component re-renders and the latest game score shows up in the list */
             setIsNewScore(true)
 
+            // setCurrentRank(4)
+            setCurrentRank(data.currentRank)
+
             // Scroll to Leaderboard after successful submission
             leaderBoardRef.current?.scrollIntoView({
               behavior: 'smooth',
@@ -107,6 +110,7 @@ const SubmitForm = ({ setSubmitErrorMsg }) => {
       setIsNewScore,
       leaderBoardRef,
       setSubmitErrorMsg,
+      setCurrentRank
     ]
   )
   return (

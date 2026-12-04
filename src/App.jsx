@@ -27,6 +27,7 @@ function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [sessionId, setSessionId] = useState(0)
   const [isNewScore, setIsNewScore] = useState(false)
+  const [currentRank, setCurrentRank] = useState(0)
 
   // Ref
   const navbarRef = useRef(null)
@@ -56,7 +57,7 @@ function App() {
         </NavbarContext>
 
         <GameContext
-          value={{ sessionId, setSessionId, isNewScore, leaderBoardRef }}>
+          value={{ sessionId, setSessionId, isNewScore, leaderBoardRef, currentRank }}>
           <ResultContext value={{ result, setResult }}>
             <Outlet />
           </ResultContext>
@@ -65,7 +66,7 @@ function App() {
         <Footer />
       </div>
 
-      <GameContext value={{ sessionId, setIsNewScore, leaderBoardRef, modalRef }}>
+      <GameContext value={{ sessionId, setIsNewScore, leaderBoardRef, modalRef, setCurrentRank }}>
         <ResultContext value={{ result }}>
           {/* Game over modal  */}
           <GameCompleteModal  />

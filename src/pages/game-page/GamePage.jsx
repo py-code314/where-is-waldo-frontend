@@ -26,7 +26,8 @@ const GamePage = () => {
   let { sceneId } = useParams()
   sceneId = Number(sceneId)
   const howToRef = useRef(null)
-  const { setSessionId } = useContext(GameContext)
+  const { setSessionId, currentRank } = useContext(GameContext)
+  // console.log('🚀 ~ GamePage ~ currentRank:', currentRank)
 
   // Configure API
   const baseURL = import.meta.env.VITE_REACT_APP_API_URL
@@ -165,6 +166,22 @@ const GamePage = () => {
         </div>
 
         <HowToPlay howToRef={howToRef} />
+
+        {currentRank > 0 && (
+          <div className={styles.currentRank}>
+            {currentRank <= 10 ? (
+              <p>
+                Your rank is <span>{currentRank}</span>. Congrats on making the
+                Leaderboard.
+              </p>
+            ) : (
+              <p>
+                Your rank is <span>{currentRank}</span> and you did not make the
+                Leaderboard. Better luck next time.
+              </p>
+            )}
+          </div>
+        )}
 
         <LeaderBoard />
       </div>

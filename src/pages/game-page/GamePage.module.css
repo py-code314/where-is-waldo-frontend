@@ -39,3 +39,31 @@
   gap: clamp(var(--space-8, 0.5rem), 0.357rem + 0.714vw, var(--space-16, 1rem));
   justify-items: center;
 }
+
+.currentRank {
+  align-self: center;
+  padding: clamp(
+    var(--space-8, 0.5rem),
+    0.357rem + 0.714vw,
+    var(--space-16, 1rem)
+  );
+  background-color: var(--clr-white, white);
+  border-radius: var(--radius-5, 00.3125rem);
+  box-shadow: var(--shadow-1, rgba(0, 0, 0, 0.16) 0px 1px 4px);
+  font-size: clamp(
+    var(--fs-14, 0.875rem),
+    0.786rem + 0.238vw,
+    var(--fs-16, 1rem)
+  );
+  text-align: center;
+}
+
+.currentRank span {
+  color: var(--clr-accent-5, crimson);
+  font-weight: 600;
+  font-size: clamp(
+    var(--fs-16, 1rem),
+    0.929rem + 0.357vw,
+    var(--fs-20, 1.25rem)
+  );
+}
