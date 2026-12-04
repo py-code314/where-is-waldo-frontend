@@ -8,6 +8,7 @@ const Homepage = () => {
   return (
     <>
       <div className={styles.home}>
+        <title>Where&apos;s Wally | Home</title>
         <main className={styles.main}>
           <Outlet />
         </main>

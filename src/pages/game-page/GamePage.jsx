@@ -129,6 +129,7 @@ const GamePage = () => {
   return (
     <>
       <div className={styles.gamePage}>
+        <title>Where&apos;s Wally | Scene</title>
         <GameSessionContext value={{ isActive, hasImgError }}>
           <GameHeader
             title={title}

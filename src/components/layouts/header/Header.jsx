@@ -10,7 +10,7 @@ import Navbar from '../navbar/Navbar'
 const Header = () => {
   return (
     <header className={styles.header}>
-      <title>Where&apos;s Wally</title>
+      {/* <title>Where&apos;s Wally</title> */}
 
       <div  className={styles.titleContainer}>
         {/* Logo  */}
