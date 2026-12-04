@@ -57,7 +57,13 @@ function App() {
         </NavbarContext>
 
         <GameContext
-          value={{ sessionId, setSessionId, isNewScore, leaderBoardRef, currentRank }}>
+          value={{
+            sessionId,
+            setSessionId,
+            isNewScore,
+            leaderBoardRef,
+            currentRank,
+          }}>
           <ResultContext value={{ result, setResult }}>
             <Outlet />
           </ResultContext>
@@ -66,12 +72,23 @@ function App() {
         <Footer />
       </div>
 
-      <GameContext value={{ sessionId, setIsNewScore, leaderBoardRef, modalRef, setCurrentRank }}>
-        <ResultContext value={{ result }}>
-          {/* Game over modal  */}
-          <GameCompleteModal  />
-        </ResultContext>
-      </GameContext>
+      {result.isGameOver && (
+        <GameContext
+          value={{
+            sessionId,
+            setIsNewScore,
+            leaderBoardRef,
+            modalRef,
+            setCurrentRank,
+          }}>
+          <ResultContext value={{ result }}>
+            {/* Game over modal  */}
+            <GameCompleteModal />
+          </ResultContext>
+        </GameContext>
+      )}
+
+
     </>
   )
 }

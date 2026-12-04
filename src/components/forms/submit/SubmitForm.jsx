@@ -3,7 +3,7 @@ import styles from './SubmitForm.module.css'
 /* ---------------------- Icons ---------------------------------- */
 import errorIcon from '../../../assets/icons/icon-error.svg'
 /* ---------------------- Hooks ------------------------------ */
-import { useCallback, useContext, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 /* ---------------------- Context ------------------------------ */
 import { GameContext } from '../../../contexts/game/GameContext'
 /* ---------------------- Components ------------------------------ */
@@ -29,6 +29,16 @@ const SubmitForm = ({ setSubmitErrorMsg }) => {
   const [formData, setFormData] = useState({ name: '' })
   const [validFormData, setValidFormData] = useState({ name: null })
   const [errorMsgs, setErrorMsgs] = useState({ name: '' })
+
+  useEffect(() => {
+    console.log('use effect running')
+    // Focus name input
+    if (nameInputRef.current) {
+      console.log('if condition is true')
+      nameInputRef.current.focus()
+    }
+    
+  }, [])
 
   const handleNameChange = useCallback(
     (e) => {
