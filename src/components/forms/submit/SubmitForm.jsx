@@ -11,7 +11,7 @@ import Button from '../../core/button/Button.jsx'
 /* ---------------------- Functions ------------------------------ */
 import { validateForm } from '../../../utils/index.js'
 /* -------------------- Data -------------------- */
-import { ERROR_MESSAGES } from '../../../data/errorMessages.js'
+import { ERROR_MESSAGES } from '../../../errors/errorMessages.js'
 
 /* Submit form component */
 const SubmitForm = ({ setSubmitErrorMsg }) => {

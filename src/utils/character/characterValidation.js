@@ -1,5 +1,5 @@
 /* -------------------- Data -------------------- */
-import { ERROR_MESSAGES } from '../../data/errorMessages'
+import { ERROR_MESSAGES } from '../../errors/errorMessages'
 
 export const validateCharacterClick = async (
   characterId,
@@ -7,7 +7,7 @@ export const validateCharacterClick = async (
   clickCoords,
   setErrorMsg,
   setIsActive,
-  sessionId,
+  sessionId
 ) => {
   // Configure API
   const baseURL = import.meta.env.VITE_REACT_APP_API_URL
