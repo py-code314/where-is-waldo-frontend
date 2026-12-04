@@ -5,7 +5,7 @@
   padding: clamp(var(--space-16, 1rem), 0.714rem + 1.429vw, var(--space-32, 2rem));
 }
 
-.link {
+.titleContainer {
   display: flex;
   align-items: center;
   gap: var(--space-8, 0.5rem);
