@@ -1,6 +1,6 @@
 .stopwatch {
   flex: 1;
-  padding: var(--space-8, 0.5rem);
+  padding:  var(--space-8, 0.5rem) var(--space-16, 1rem);
   display: flex;
   align-items: center;
   gap: var(--space-8, 0.5rem);
@@ -10,21 +10,17 @@
 
 .label {
   font-size: clamp(
-    var(--space-11, 0.688rem),
-    0.67rem + 0.089vw,
-    var(--space-12, 0.75rem)
+    var(--fs-14, 0.875rem),
+    0.786rem + 0.238vw,
+    var(--fs-16, 1rem)
   );
   text-transform: uppercase;
 }
 
-.time {
+.time strong {
   /* Use monospace font to prevent timer jump */
   font-family: var(--ff-time);
-  font-size: clamp(
-    var(--space-16, 1rem),
-    0.821rem + 0.476vw,
-    var(--space-20, 1.25rem)
-  );
+  font-size: clamp(var(--space-18, 1.125rem), 1.018rem + 0.536vw, var(--space-24, 1.5rem));
 }
 
 /* Tablet and mobile styles */
@@ -38,22 +34,16 @@
   }
 }
 
-@media (max-width: 35rem /* 560px  */) {
+@media (max-width: 47.5rem /* 760px  */) {
   .stopwatch {
     padding: 0;
     border: transparent; /* Remove border  */
   }
-
-  /* Label and level not vertically aligning (in Difficulty container)
-   because of uppercase label. So removing uppercase from label  */
-  .label {
-    text-transform: none;
-  }
-
-  .timeDisplay {
+   .timeDisplay {
     display: flex;
     align-items: center;
     gap: var(--space-8, 0.5rem);
     padding-inline: 0;
   }
 }
+
