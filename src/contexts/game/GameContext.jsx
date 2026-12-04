@@ -6,4 +6,5 @@ export const GameContext = createContext({
   isNewScore: false,
   setIsNewScore: () => { },
   leaderBoardRef: null,
+  modalRef: null,
 })

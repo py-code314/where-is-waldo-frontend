@@ -65,10 +65,10 @@ function App() {
         <Footer />
       </div>
 
-      <GameContext value={{ sessionId, setIsNewScore, leaderBoardRef }}>
+      <GameContext value={{ sessionId, setIsNewScore, leaderBoardRef, modalRef }}>
         <ResultContext value={{ result }}>
           {/* Game over modal  */}
-          <GameCompleteModal modalRef={modalRef} />
+          <GameCompleteModal  />
         </ResultContext>
       </GameContext>
     </>
