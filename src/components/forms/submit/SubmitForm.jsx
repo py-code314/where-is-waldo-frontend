@@ -14,11 +14,11 @@ import { validateForm } from '../../../utils/index.js'
 import { ERROR_MESSAGES } from '../../../errors/errorMessages.js'
 
 /* Submit form component */
-const SubmitForm = ({ setSubmitErrorMsg }) => {
+const SubmitForm = ({ setSubmitErrorMsg, handleCloseModal, scrollToElement }) => {
   // Ref
   const nameInputRef = useRef(null)
   // Context
-  const { sessionId, setIsNewScore, leaderBoardRef, modalRef, setCurrentRank } =
+  const { sessionId, setIsNewScore, leaderBoardRef, setCurrentRank } =
     useContext(GameContext)
 
   // Configure API
@@ -87,8 +87,10 @@ const SubmitForm = ({ setSubmitErrorMsg }) => {
 
           // Close modal if score is successfully submitted
           if (data.success) {
-            const modal = modalRef.current
-            modal.close()
+         
+
+            handleCloseModal()
+            scrollToElement(leaderBoardRef)
 
             /* Changing state so that LeaderBoard component re-renders and the latest game score shows up in the list */
             setIsNewScore(true)
@@ -96,10 +98,7 @@ const SubmitForm = ({ setSubmitErrorMsg }) => {
             // setCurrentRank(4)
             setCurrentRank(data.currentRank)
 
-            // Scroll to Leaderboard after successful submission
-            leaderBoardRef.current?.scrollIntoView({
-              behavior: 'smooth',
-            })
+          
           }
         } catch (err) {
           console.error('System or Network Error:', err)
@@ -113,11 +112,12 @@ const SubmitForm = ({ setSubmitErrorMsg }) => {
       formData,
       setValidFormData,
       scoreEndpoint,
-      modalRef,
       setIsNewScore,
       leaderBoardRef,
       setSubmitErrorMsg,
       setCurrentRank,
+      handleCloseModal,
+      scrollToElement
     ]
   )
   return (

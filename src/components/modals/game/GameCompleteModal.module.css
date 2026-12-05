@@ -139,7 +139,6 @@
   gap: var(--space-8, 0.5rem);
 }
 
-.scoresLink,
 .homeLink {
   flex: 1;
   display: flex;

@@ -19,12 +19,11 @@ import SubmitForm from '../../forms/submit/SubmitForm.jsx'
 import {
   formatDatetime,
   formatDuration,
-  // validateForm,
 } from '../../../utils/index.js'
 
 const GameCompleteModal = () => {
   // Context
-  const { modalRef } = useContext(GameContext)
+  const { modalRef, leaderBoardRef } = useContext(GameContext)
   const { result } = useContext(ResultContext)
   const completionTime = Math.floor(result.duration / 1000)
 
@@ -41,6 +40,18 @@ const GameCompleteModal = () => {
     const modal = modalRef.current
     modal.close()
   }, [modalRef])
+
+  // Scroll to element
+  const scrollToElement = useCallback((elementRef) => {
+    elementRef.current?.scrollIntoView({
+      behavior: 'smooth'
+    })
+  }, [])
+
+  const handleTopScoresClick = useCallback(() => {
+    handleCloseModal()
+    scrollToElement(leaderBoardRef)
+  }, [handleCloseModal, scrollToElement, leaderBoardRef])
 
   return (
     <>
@@ -86,7 +97,7 @@ const GameCompleteModal = () => {
             )}
 
             <div className={styles.subContent}>
-              <SubmitForm setSubmitErrorMsg={setSubmitErrorMsg} />
+              <SubmitForm setSubmitErrorMsg={setSubmitErrorMsg} handleCloseModal={handleCloseModal} scrollToElement={scrollToElement} />
 
               <div className={styles.linksContainer}>
                 {/* Link to home  */}
@@ -105,7 +116,7 @@ const GameCompleteModal = () => {
                   Home
                 </Link>
                 {/* Link to top scores  */}
-                <Link className={styles.scoresLink}>
+                <Button className="scoresBtn" onClick={handleTopScoresClick}>
                   <img
                     className={styles.trophyIcon}
                     src={trophyIcon}
@@ -115,7 +126,7 @@ const GameCompleteModal = () => {
                     aria-hidden="true"
                   />
                   Top Scores
-                </Link>
+                </Button>
               </div>
             </div>
           </div>
