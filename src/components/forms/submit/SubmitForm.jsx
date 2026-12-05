@@ -31,13 +31,10 @@ const SubmitForm = ({ setSubmitErrorMsg }) => {
   const [errorMsgs, setErrorMsgs] = useState({ name: '' })
 
   useEffect(() => {
-    console.log('use effect running')
     // Focus name input
     if (nameInputRef.current) {
-      console.log('if condition is true')
       nameInputRef.current.focus()
     }
-    
   }, [])
 
   const handleNameChange = useCallback(
@@ -120,7 +117,7 @@ const SubmitForm = ({ setSubmitErrorMsg }) => {
       setIsNewScore,
       leaderBoardRef,
       setSubmitErrorMsg,
-      setCurrentRank
+      setCurrentRank,
     ]
   )
   return (

@@ -90,7 +90,10 @@ const GameCompleteModal = () => {
 
               <div className={styles.linksContainer}>
                 {/* Link to home  */}
-                <Link className={styles.homeLink} to={'/home'}>
+                <Link
+                  className={styles.homeLink}
+                  to={'/home'}
+                  onClick={handleCloseModal}>
                   <img
                     className={styles.backIcon}
                     src={backIcon}
