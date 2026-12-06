@@ -31,7 +31,7 @@ const GameHeader = ({ title, characterNames, difficulty }) => {
           <div className={styles.difficulty}>
             <p className={styles.label}>Difficulty</p>
             <p className={styles.level}>
-              <strong>{difficulty}</strong>
+              <strong>{difficulty.toLowerCase()}</strong>
             </p>
           </div>
 

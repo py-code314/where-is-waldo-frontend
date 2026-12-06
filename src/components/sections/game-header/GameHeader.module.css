@@ -72,7 +72,7 @@
     0.786rem + 0.238vw,
     var(--space-16, 1rem)
   );
-  text-transform: lowercase;
+  text-transform: capitalize;
 }
 
 /* Tablet and mobile styles */
