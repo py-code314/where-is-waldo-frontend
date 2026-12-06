@@ -48,6 +48,15 @@
   border-collapse: collapse;
 }
 
+caption {
+  font-size: clamp(
+    var(--fs-14, 0.875rem),
+    0.839rem + 0.179vw,
+    var(--fs-16, 1rem)
+  );
+  margin-block-end: var(--space-2, 0.125rem);
+}
+
 th {
   background-color: var(--clr-gray-2, whitesmoke);
 }

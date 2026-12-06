@@ -54,6 +54,7 @@ const LeaderBoard = () => {
 
         {data?.rankedTopScores.length > 0 ? (
           <table className={styles.table}>
+            <caption>Top 10 Scores of the Game</caption>
             <thead>
               <tr>
                 <th>Rank</th>
