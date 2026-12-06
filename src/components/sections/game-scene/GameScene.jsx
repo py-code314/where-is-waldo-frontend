@@ -8,9 +8,7 @@ import applause from '../../../assets/sounds/applause.mp3'
 import { useEffect, useState, useRef, useContext, useCallback } from 'react'
 import useSound from 'use-sound'
 /* -------------------- Context -------------------- */
-import { ResultContext } from '../../../contexts/game-scene/ResultContext.jsx'
 import { SceneDataContext } from '../../../contexts/game-scene/SceneDataContext.jsx'
-import { GameSessionContext } from '../../../contexts/game/GameSessionContext.jsx'
 import { GameContext } from '../../../contexts/game/GameContext.jsx'
 /* ------------------------- Components --------------------------- */
 import PopupMessage from '../../core/popup/PopupMessage'
@@ -26,11 +24,9 @@ import Button from '../../core/button/Button.jsx'
 
 const GameScene = ({ setErrorMsg }) => {
   // Context
-  const { setResult } = useContext(ResultContext)
+  const { setResult, sessionId } = useContext(GameContext)
   const { sceneId } = useContext(SceneDataContext)
-  const { isActive, setIsActive, hasImgError } = useContext(GameSessionContext)
-  const { sessionId } = useContext(GameContext)
-  // console.log("🚀 ~ GameScene ~ sessionId:", sessionId)
+  const { isActive, setIsActive, hasImgError } = useContext(GameContext)
 
   /* ----------------------- State -------------------------------- */
 
@@ -642,7 +638,7 @@ const GameScene = ({ setErrorMsg }) => {
   const handleCharacterClick = useCallback(
     async (characterId) => {
       // Validate click coordinated on backend and get character data and it's match status
-      console.log('🚀 ~ GameScene ~ sessionId:', sessionId)
+      // console.log('🚀 ~ GameScene ~ sessionId:', sessionId)
       const data = await validateCharacterClick(
         characterId,
         sceneId,
@@ -721,7 +717,15 @@ const GameScene = ({ setErrorMsg }) => {
       // Show popup message
       setIsOption(true)
     },
-    [imgClickCoords, sceneId, sessionId, setErrorMsg, setIsActive, setResult, play]
+    [
+      imgClickCoords,
+      sceneId,
+      sessionId,
+      setErrorMsg,
+      setIsActive,
+      setResult,
+      play,
+    ]
   )
 
   const handleRetry = useCallback(() => {

@@ -3,12 +3,11 @@ import styles from './GamePage.module.css'
 /* -------------------- Loaders -------------------- */
 import bouncingCircles from '../../assets/loaders/bouncing-circles.svg'
 /* ------------------------- Hooks -------------------------------- */
-import { useEffect, useState, useRef, useCallback, useContext } from 'react'
+import { useEffect, useState, useRef, useCallback } from 'react'
 import { useParams } from 'react-router'
 import { useFetchData } from '../../hooks/useFetchData'
 /* -------------------- Context -------------------- */
 import { SceneDataContext } from '../../contexts/game-scene/SceneDataContext'
-import { GameSessionContext } from '../../contexts/game/GameSessionContext'
 import { GameContext } from '../../contexts/game/GameContext'
 /* -------------------- Components -------------------- */
 import Button from '../../components/core/button/Button'
@@ -19,6 +18,7 @@ import Loader from '../../components/core/loader/Loader'
 import ErrorMessage from '../../components/core/error/ErrorMessage'
 import HowToPlay from '../../components/sections/game-play/HowToPlay'
 import LeaderBoard from '../../components/sections/leaderboard/LeaderBoard'
+import GameCompleteModal from '../../components/modals/game/GameCompleteModal'
 /* -------------------- Data -------------------- */
 import { ERROR_MESSAGES } from '../../errors/errorMessages'
 
@@ -26,8 +26,8 @@ const GamePage = () => {
   let { sceneId } = useParams()
   sceneId = Number(sceneId)
   const howToRef = useRef(null)
-  const { setSessionId, currentRank } = useContext(GameContext)
-  // console.log('🚀 ~ GamePage ~ currentRank:', currentRank)
+  const modalRef = useRef(null)
+  const leaderBoardRef = useRef(null)
 
   // Configure API
   const baseURL = import.meta.env.VITE_REACT_APP_API_URL
@@ -41,6 +41,30 @@ const GamePage = () => {
   const [isActive, setIsActive] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
   const [hasImgError, setHasImgError] = useState(false)
+
+  const [result, setResult] = useState({
+    isMatch: false,
+    characterId: 0,
+    characterName: '',
+    foundCharacters: [],
+    isGameOver: false,
+    duration: 0,
+  })
+  const [sessionId, setSessionId] = useState(0)
+  const [isNewScore, setIsNewScore] = useState(false)
+  const [currentRank, setCurrentRank] = useState(0)
+
+  // Show and close modal based on result from backend
+  useEffect(() => {
+    const modal = modalRef.current
+    if (!modal) return
+
+    if (result.isGameOver) {
+      modal.showModal()
+    } else {
+      modal.close()
+    }
+  }, [result.isGameOver])
 
   // Send scene id to backend
   useEffect(() => {
@@ -119,8 +143,9 @@ const GamePage = () => {
 
   // Data
   const { scene } = data
-  // console.log("🚀 ~ GamePage ~ scene:", scene)
+  // console.log('🚀 ~ GamePage ~ scene:', scene)
   const { title, difficulty, imageUrl, imageAlt, characters } = scene
+  // console.log('🚀 ~ GamePage ~ characters:', characters)
   const sceneCharacters = characters.map((character) => character.character)
   const characterNames = sceneCharacters.map(
     (sceneCharacter) => sceneCharacter.name
@@ -130,16 +155,14 @@ const GamePage = () => {
     <>
       <div className={styles.gamePage}>
         <title>Where&apos;s Wally | Scene</title>
-        <GameSessionContext value={{ isActive, hasImgError }}>
+        <GameContext value={{ isActive, hasImgError, result }}>
           <GameHeader
             title={title}
             characterNames={characterNames}
             difficulty={difficulty}
           />
-        </GameSessionContext>
-
-        {/* Character head shots  */}
-        <CharactersList characters={characters} />
+          <CharactersList characters={characters} />
+        </GameContext>
 
         {errorMsg && (
           <div className={styles.errorBanner}>
@@ -153,16 +176,21 @@ const GamePage = () => {
           </Button>
           <SceneDataContext
             value={{ sceneId, imageUrl, imageAlt, sceneCharacters }}>
-            <GameSessionContext
+            <GameContext
               value={{
                 isActive,
                 setIsActive,
                 hasImgError,
                 setHasImgError,
+                result,
+                setResult,
+                sessionId,
+                setErrorMsg,
               }}>
               {/* Game image  */}
-              <GameScene setErrorMsg={setErrorMsg} />
-            </GameSessionContext>
+
+              <GameScene />
+            </GameContext>
           </SceneDataContext>
         </div>
 
@@ -184,8 +212,26 @@ const GamePage = () => {
           </div>
         )}
 
-        <LeaderBoard />
+        <GameContext value={{ isNewScore, leaderBoardRef }}>
+          <LeaderBoard />
+        </GameContext>
       </div>
+
+      {result.isGameOver && (
+        <GameContext
+          value={{
+            sessionId,
+            setIsNewScore,
+            leaderBoardRef,
+            modalRef,
+            setCurrentRank,
+            result,
+            isNewScore,
+          }}>
+          {/* Game over modal  */}
+          <GameCompleteModal />
+        </GameContext>
+      )}
     </>
   )
 }

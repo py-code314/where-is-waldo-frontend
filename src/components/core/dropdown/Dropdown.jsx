@@ -4,7 +4,7 @@ import styles from './Dropdown.module.css'
 import { useCallback, useContext } from 'react'
 /* -------------------- Context -------------------- */
 import { SceneDataContext } from '../../../contexts/game-scene/SceneDataContext'
-import { ResultContext } from '../../../contexts/game-scene/ResultContext'
+import { GameContext } from '../../../contexts/game/GameContext'
 /* -------------------- Components -------------------- */
 import Button from '../button/Button'
 
@@ -18,7 +18,7 @@ const Dropdown = ({
 }) => {
   // Context
   const { sceneCharacters } = useContext(SceneDataContext)
-  const { result } = useContext(ResultContext)
+  const { result } = useContext(GameContext)
   const { foundCharacters } = result
 
   /* Using arrow functions in JSX props leads to unnecessary re-renders */

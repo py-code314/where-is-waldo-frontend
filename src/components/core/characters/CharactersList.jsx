@@ -3,17 +3,17 @@ import styles from './CharactersList.module.css'
 /* -------------------- Icons -------------------- */
 import checkmarkIcon from '../../../assets/icons/icon-checkmark.svg'
 /* -------------------- Hooks -------------------- */
-import { useContext,  } from 'react'
+import { useContext } from 'react'
 /* -------------------- Context -------------------- */
-import { ResultContext } from '../../../contexts/game-scene/ResultContext'
+import { GameContext } from '../../../contexts/game/GameContext'
 
 const CharactersList = ({ characters }) => {
   // Data
   const sceneCharacters = characters.map((character) => character.character)
 
   // Context
-  const { result } = useContext(ResultContext)
-  const { foundCharacters,  } = result
+  const { result } = useContext(GameContext)
+  const { foundCharacters } = result
   const length = foundCharacters.length
 
   return (
@@ -51,7 +51,7 @@ const CharactersList = ({ characters }) => {
                         width={20}
                         height={20}
                       />
-                    ),
+                    )
                 )}
               </div>
               <span className={styles.characterName}>{character.name}</span>

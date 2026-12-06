@@ -3,28 +3,22 @@ import styles from './GameCompleteModal.module.css'
 /* ---------------------- Icons ---------------------------------- */
 import closeIcon from '../../../assets/icons/icon-close.svg'
 import successIcon from '../../../assets/icons/icon-success.svg'
-// import errorIcon from '../../../assets/icons/icon-error.svg'
 import trophyIcon from '../../../assets/icons/icon-trophy.svg'
 import backIcon from '../../../assets/icons/icon-back.svg'
 /* ---------------------- Hooks ------------------------------ */
 import { useCallback, useContext, useState } from 'react'
 /* ---------------------- Context ------------------------------ */
-import { ResultContext } from '../../../contexts/game-scene/ResultContext'
 import { GameContext } from '../../../contexts/game/GameContext.jsx'
 /* ---------------------- Components ------------------------------ */
 import { Link } from 'react-router'
 import Button from '../../core/button/Button'
 import SubmitForm from '../../forms/submit/SubmitForm.jsx'
 /* ---------------------- Functions ------------------------------ */
-import {
-  formatDatetime,
-  formatDuration,
-} from '../../../utils/index.js'
+import { formatDatetime, formatDuration } from '../../../utils/index.js'
 
 const GameCompleteModal = () => {
   // Context
-  const { modalRef, leaderBoardRef } = useContext(GameContext)
-  const { result } = useContext(ResultContext)
+  const { modalRef, leaderBoardRef, result } = useContext(GameContext)
   const completionTime = Math.floor(result.duration / 1000)
 
   // Format completionTime and dateTime
@@ -44,7 +38,7 @@ const GameCompleteModal = () => {
   // Scroll to element
   const scrollToElement = useCallback((elementRef) => {
     elementRef.current?.scrollIntoView({
-      behavior: 'smooth'
+      behavior: 'smooth',
     })
   }, [])
 
@@ -97,7 +91,11 @@ const GameCompleteModal = () => {
             )}
 
             <div className={styles.subContent}>
-              <SubmitForm setSubmitErrorMsg={setSubmitErrorMsg} handleCloseModal={handleCloseModal} scrollToElement={scrollToElement} />
+              <SubmitForm
+                setSubmitErrorMsg={setSubmitErrorMsg}
+                handleCloseModal={handleCloseModal}
+                scrollToElement={scrollToElement}
+              />
 
               <div className={styles.linksContainer}>
                 {/* Link to home  */}

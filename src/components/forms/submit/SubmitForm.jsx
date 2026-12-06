@@ -14,7 +14,11 @@ import { validateForm } from '../../../utils/index.js'
 import { ERROR_MESSAGES } from '../../../errors/errorMessages.js'
 
 /* Submit form component */
-const SubmitForm = ({ setSubmitErrorMsg, handleCloseModal, scrollToElement }) => {
+const SubmitForm = ({
+  setSubmitErrorMsg,
+  handleCloseModal,
+  scrollToElement,
+}) => {
   // Ref
   const nameInputRef = useRef(null)
   // Context
@@ -56,7 +60,7 @@ const SubmitForm = ({ setSubmitErrorMsg, handleCloseModal, scrollToElement }) =>
       const isValid = validateForm(formData, setValidFormData, setErrorMsgs)
 
       if (isValid) {
-        console.log('name is valid')
+        // console.log('name is valid')
         try {
           const response = await fetch(scoreEndpoint, {
             method: 'POST',
@@ -67,7 +71,7 @@ const SubmitForm = ({ setSubmitErrorMsg, handleCloseModal, scrollToElement }) =>
           })
 
           const data = await response.json()
-          console.log('🚀 ~ GameCompleteModal ~ data:', data)
+          // console.log('🚀 ~ GameCompleteModal ~ data:', data)
 
           if (!response.ok) {
             const backendMsg =
@@ -87,8 +91,6 @@ const SubmitForm = ({ setSubmitErrorMsg, handleCloseModal, scrollToElement }) =>
 
           // Close modal if score is successfully submitted
           if (data.success) {
-         
-
             handleCloseModal()
             scrollToElement(leaderBoardRef)
 
@@ -97,8 +99,6 @@ const SubmitForm = ({ setSubmitErrorMsg, handleCloseModal, scrollToElement }) =>
 
             // setCurrentRank(4)
             setCurrentRank(data.currentRank)
-
-          
           }
         } catch (err) {
           console.error('System or Network Error:', err)
@@ -117,7 +117,7 @@ const SubmitForm = ({ setSubmitErrorMsg, handleCloseModal, scrollToElement }) =>
       setSubmitErrorMsg,
       setCurrentRank,
       handleCloseModal,
-      scrollToElement
+      scrollToElement,
     ]
   )
   return (

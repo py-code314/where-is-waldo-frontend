@@ -3,11 +3,10 @@ import styles from './PopupMessage.module.css'
 /* -------------------- Hooks -------------------- */
 import { useContext } from 'react'
 /* -------------------- Context -------------------- */
-import { ResultContext } from '../../../contexts/game-scene/ResultContext'
+import { GameContext } from '../../../contexts/game/GameContext'
 
 const PopupMessage = ({ isOption, popupPosition, popupRef }) => {
-  const { result } = useContext(ResultContext)
-  // console.log("🚀 ~ PopupMessage ~ result:", result)
+  const { result } = useContext(GameContext)
 
   return (
     <>
