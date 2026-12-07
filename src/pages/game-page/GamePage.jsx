@@ -144,12 +144,10 @@ const GamePage = () => {
   // Data
   const { scene } = data
   // console.log('🚀 ~ GamePage ~ scene:', scene)
-  const { title, difficulty, imageUrl, imageAlt, characters } = scene
+  const { title, description, difficulty, imageUrl, imageAlt, characters } = scene
   // console.log('🚀 ~ GamePage ~ characters:', characters)
   const sceneCharacters = characters.map((character) => character.character)
-  const characterNames = sceneCharacters.map(
-    (sceneCharacter) => sceneCharacter.name
-  )
+
 
   return (
     <>
@@ -158,7 +156,7 @@ const GamePage = () => {
         <GameContext value={{ isActive, hasImgError, result }}>
           <GameHeader
             title={title}
-            characterNames={characterNames}
+            description={description}
             difficulty={difficulty}
           />
           <CharactersList characters={characters} />
@@ -228,7 +226,8 @@ const GamePage = () => {
             result,
             isNewScore,
           }}>
-          {/* Game over modal  */}
+          {/* Player can submit their score through the modal 
+          after the game is over  */}
           <GameCompleteModal />
         </GameContext>
       )}

@@ -3,14 +3,7 @@ import styles from './GameHeader.module.css'
 /* -------------------- Components -------------------- */
 import StopWatch from '../stopwatch/StopWatch'
 
-const GameHeader = ({ title, characterNames, difficulty }) => {
-  /* Intl.ListFormat is a native API which generates a string 
-  from an array of strings. Baseline is widely available */
-  const names = new Intl.ListFormat('en-GB', {
-    style: 'long',
-    type: 'conjunction',
-  }).format(characterNames)
-  const instructions = `Find ${names} to solve the puzzle.`
+const GameHeader = ({ title, description, difficulty }) => {
 
   return (
     <>
@@ -23,9 +16,12 @@ const GameHeader = ({ title, characterNames, difficulty }) => {
           <h2 id="title" className={styles.title}>
             {title}
           </h2>
-          <p id="instructions" className={styles.instructions}>
-            {instructions}
+          <p id="description" className={styles.description}>
+            {description}
           </p>
+          {/* <p id="instructions" className={styles.instructions}>
+            {instructions}
+          </p> */}
         </div>
         <div className={styles.gameStats}>
           <div className={styles.difficulty}>

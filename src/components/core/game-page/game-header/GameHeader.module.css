@@ -1,7 +1,7 @@
 .gameHeader {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: clamp(var(--space-16, 1rem), -0.118rem + 2.353vw, var(--space-32, 2rem));
   padding: clamp(
       var(--space-8, 0.5rem),
       0.357rem + 0.714vw,
@@ -29,7 +29,7 @@
   letter-spacing: 0.05em;
 }
 
-.instructions {
+.description {
   font-size: clamp(
     var(--fs-14, 0.875rem),
     0.786rem + 0.238vw,
@@ -79,8 +79,9 @@
 @media (max-width: 47.5rem /* 760px  */) {
   .gameHeader {
     flex-direction: column;
+    gap: 0;
   }
-  .instructions {
+  .description {
     display: none;
   }
 
