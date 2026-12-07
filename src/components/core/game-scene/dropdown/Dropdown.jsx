@@ -3,10 +3,10 @@ import styles from './Dropdown.module.css'
 /* -------------------- Hooks -------------------- */
 import { useCallback, useContext } from 'react'
 /* -------------------- Context -------------------- */
-import { SceneDataContext } from '../../../contexts/game-scene/SceneDataContext'
-import { GameContext } from '../../../contexts/game/GameContext'
+import { SceneDataContext } from '../../../../contexts/game-scene/SceneDataContext'
+import { GameContext } from '../../../../contexts/game/GameContext'
 /* -------------------- Components -------------------- */
-import Button from '../button/Button'
+import Button from '../../button/Button'
 
 /* Display character options list for the player to select */
 const Dropdown = ({

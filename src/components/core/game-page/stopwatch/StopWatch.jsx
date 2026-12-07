@@ -1,13 +1,13 @@
 /* -------------------- Styles -------------------- */
 import styles from './StopWatch.module.css'
 /* -------------------- Icons -------------------- */
-import stopwatchIcon from '../../../assets/icons/icon-stopwatch.svg'
+import stopwatchIcon from '../../../../assets/icons/icon-stopwatch.svg'
 /* -------------------- Hooks -------------------- */
 import { useContext, useEffect, useState, useRef } from 'react'
 /* -------------------- Context -------------------- */
-import { GameContext } from '../../../contexts/game/GameContext.jsx'
+import { GameContext } from '../../../../contexts/game/GameContext.jsx'
 /* -------------------- Functions -------------------- */
-import { formatDuration, formatDatetime } from '../../../utils/index.js'
+import { formatDuration, formatDatetime } from '../../../../utils/index.js'
 
 const StopWatch = () => {
   const { isActive, hasImgError, result } = useContext(GameContext)

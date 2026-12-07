@@ -1,26 +1,26 @@
 /* ------------------------- Styles ------------------------------- */
 import styles from './GameScene.module.css'
 /* ------------------------- Icons -------------------------------- */
-import reloadIcon from '../../../assets/icons/icon-reload.svg'
+import reloadIcon from '../../../../assets/icons/icon-reload.svg'
 /* ------------------------- Sounds -------------------------------- */
-import applause from '../../../assets/sounds/applause.mp3'
+import applause from '../../../../assets/sounds/applause.mp3'
 /* ------------------------- Hooks -------------------------------- */
 import { useEffect, useState, useRef, useContext, useCallback } from 'react'
 import useSound from 'use-sound'
 /* -------------------- Context -------------------- */
-import { SceneDataContext } from '../../../contexts/game-scene/SceneDataContext.jsx'
-import { GameContext } from '../../../contexts/game/GameContext.jsx'
+import { SceneDataContext } from '../../../../contexts/game-scene/SceneDataContext.jsx'
+import { GameContext } from '../../../../contexts/game/GameContext.jsx'
 /* ------------------------- Components --------------------------- */
-import PopupMessage from '../../core/popup/PopupMessage'
-import Dropdown from '../../core/dropdown/Dropdown'
-import GameImage from '../../core/image/GameImage.jsx'
-import Target from '../../core/target/Target.jsx'
+import PopupMessage from '../../../core/game-scene/popup/PopupMessage'
+import Dropdown from '../../../core/game-scene/dropdown/Dropdown'
+import GameImage from '../../../core/game-scene/image/GameImage'
+import Target from '../../../core/game-scene/target/Target'
 /* ------------------------- Functions ---------------------------- */
 import {
   validateCharacterClick,
   getUpdatedImgCoords,
-} from '../../../utils/index.js'
-import Button from '../../core/button/Button.jsx'
+} from '../../../../utils/index.js'
+import Button from '../../button/Button.jsx'
 
 const GameScene = ({ setErrorMsg }) => {
   // Context

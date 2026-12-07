@@ -1,19 +1,19 @@
 /* -------------------- Styles -------------------- */
 import styles from './LeaderBoard.module.css'
 /* -------------------- Loaders -------------------- */
-import bouncingCircles from '../../../assets/loaders/bouncing-circles.svg'
+import bouncingCircles from '../../../../assets/loaders/bouncing-circles.svg'
 /* ------------------------- Hooks -------------------------------- */
 import { useContext } from 'react'
 import { useParams } from 'react-router'
-import { useFetchData } from '../../../hooks/useFetchData'
+import { useFetchData } from '../../../../hooks/useFetchData'
 /* -------------------- Context -------------------- */
-import { GameContext } from '../../../contexts/game/GameContext'
+import { GameContext } from '../../../../contexts/game/GameContext'
 /* -------------------- Components -------------------- */
-import ErrorMessage from '../../core/error/ErrorMessage'
-import Loader from '../../core/loader/Loader'
+import ErrorMessage from '../../error/ErrorMessage'
+import Loader from '../../loader/Loader'
 /* ------------------------- Functions -------------------------------- */
 import { format } from 'date-fns'
-import { formatDuration } from '../../../utils'
+import { formatDuration } from '../../../../utils'
 
 const LeaderBoard = () => {
   let { sceneId } = useParams()

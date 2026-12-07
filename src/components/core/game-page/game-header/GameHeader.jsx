@@ -1,7 +1,7 @@
 /* -------------------- Styles -------------------- */
 import styles from './GameHeader.module.css'
 /* -------------------- Components -------------------- */
-import StopWatch from '../../../components/core/stopwatch/StopWatch'
+import StopWatch from '../stopwatch/StopWatch'
 
 const GameHeader = ({ title, characterNames, difficulty }) => {
   /* Intl.ListFormat is a native API which generates a string 

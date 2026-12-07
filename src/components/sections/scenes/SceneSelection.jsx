@@ -5,7 +5,7 @@ import bouncingCircles from '../../../assets/loaders/bouncing-circles.svg'
 /* -------------------- Hooks -------------------- */
 import { useFetchData } from '../../../hooks/useFetchData'
 /* -------------------- Components -------------------- */
-import ScenePreview from '../../core/scene/ScenePreview'
+import ScenePreview from '../../pages/home/scenes/ScenePreview'
 import Loader from '../../core/loader/Loader'
 import ErrorMessage from '../../core/error/ErrorMessage'
 

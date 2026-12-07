@@ -1,11 +1,11 @@
 /* -------------------- Styles -------------------- */
 import styles from './CharactersList.module.css'
 /* -------------------- Icons -------------------- */
-import checkmarkIcon from '../../../assets/icons/icon-checkmark.svg'
+import checkmarkIcon from '../../../../assets/icons/icon-checkmark.svg'
 /* -------------------- Hooks -------------------- */
 import { useContext } from 'react'
 /* -------------------- Context -------------------- */
-import { GameContext } from '../../../contexts/game/GameContext'
+import { GameContext } from '../../../../contexts/game/GameContext'
 
 const CharactersList = ({ characters }) => {
   // Data
