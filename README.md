@@ -15,6 +15,7 @@ This is a solution to the [Where is Waldo Project](https://www.theodinproject.co
     - [1. Advanced Touch \& Desktop Navigation:](#1-advanced-touch--desktop-navigation)
     - [2. Optimized Game Loop \& State Management:](#2-optimized-game-loop--state-management)
     - [3. Character Tracking:](#3-character-tracking)
+    - [4. Score submission:](#4-score-submission)
   - [🖼️ Screenshots](#️-screenshots)
   - [🔗 Links](#-links)
   - [🛠️ Tech Stack](#️-tech-stack)
@@ -25,6 +26,8 @@ This is a solution to the [Where is Waldo Project](https://www.theodinproject.co
     - [Images](#images)
     - [Fonts](#fonts)
     - [Icons](#icons)
+    - [Animations](#animations)
+    - [Sounds](#sounds)
     - [Resources](#resources)
 
 
@@ -64,6 +67,10 @@ High-performance local stopwatch architecture utilizing `useRef` to sync timing 
 
 Track characters to know exactly how many characters left to be found. Temporary popup message displays a successful or failure message after each play. Each successful play adds visual indicators via a check mark next to the character image and updates the number in tracking counter 
 
+### 4. Score submission:
+
+Option to submit your score after successfully finding all characters in the scene. Find all characters as quickly as possible to claim a spot on the Top 10 Leaderboard!
+
 
 
 ## 🖼️ Screenshots
@@ -79,7 +86,7 @@ Track characters to know exactly how many characters left to be found. Temporary
     <td align="center">
       <img src="" alt="" width="400">
       <br>
-      <em></em>
+      <em>Game page</em>
     </td>
   </tr>
   <tr>
@@ -91,7 +98,7 @@ Track characters to know exactly how many characters left to be found. Temporary
     <td align="center">
       <img src="" alt="" width="400">
       <br>
-      <em></em>
+      <em>Game complete modal</em>
     </td>
   </tr>
   <tr>
@@ -103,7 +110,7 @@ Track characters to know exactly how many characters left to be found. Temporary
     <td align="center">
       <img src="" alt="" width="400">
       <br>
-      <em></em>
+      <em>Leaderboard</em>
     </td>
   </tr>
 </table>
@@ -155,21 +162,25 @@ Before you begin, make sure you have the following tools installed on your machi
 
 ```
 ├── src
-│   ├── assets                     # Static assets (images, fonts, icons)
+│   ├── assets                     # Static assets
 │   │   ├── fonts/                  
 │   │   ├── icons/              
 │   │   ├── images/                                    
+│   │   ├── loaders/                                    
+│   │   ├── sounds/                                    
 │   ├── components                 # Reusable React components
 │   │   ├── core/                  # Core components (e.g., Button)
-│   │   ├── features/              # Feature-specific components (e.g., Posts, Categories)
-│   │   ├── forms/                 # Form components (e.g., LoginForm, SignupForm)
+│   │   ├── forms/                 # Form components (e.g., SubmitForm)
 │   │   ├── layouts/               # Layout components (e.g., Header, Footer)
-│   │   ├── sections/              # Section-specific components (e.g., Hero, Comments)
-│   ├── contexts/                  # Contexts for global state management (e.g., AuthContext, PostContext)
+│   │   ├── modals/                # Modals (e.g., GameCompleteModal)
+│   │   ├── pages/                 # Feature components (e.g., ScenePreview)
+│   │   ├── sections/              # Section-specific components (e.g., Hero)
+│   ├── contexts/                  # Contexts for state management (e.g., AuthContext, PostContext)
+│   ├── errors/                    # Contexts for global state management (e.g., GameContext)
 │   ├── hooks/                     # Custom React hooks (e.g., useFetchData)
 │   ├── pages/                     # React components representing individual pages (e.g., Homepage)
 │   ├── routes/                    # React Router routes
-│   ├── utils/                     # Utility functions (e.g., validateForm)
+│   ├── utils/                     # Utility functions (e.g., validateForm, characterValidation)
 │   ├── App.jsx                    # Root component
 │   ├── App.module.css             
 │   ├── index.css                  # Global styles
@@ -177,6 +188,7 @@ Before you begin, make sure you have the following tools installed on your machi
 ├── .env                           # Environment variables
 ├── .env.sample                    # Template for required environment variables
 ├── .gitignore
+├── .prettierrc
 ├── eslint.config.js
 ├── index.html
 ├── package-lock.json
@@ -192,20 +204,32 @@ Before you begin, make sure you have the following tools installed on your machi
 
 ### Images
 
-- `wally-waving.webp` - Image **"Wally Waving Goodbye transparent PNG"** from [Stick PNG](https://www.stickpng.com/img/cartoons/wally/wally-waving-goodbye)
-- `wally-with-friends.webp` - Image **"a group of three men standing next to each other"** by "BBiDDac" from [Unsplash](https://unsplash.com/photos/a-group-of-three-men-standing-next-to-each-other--2sc8TrF1oQ)
-- All the previews and game scenes - [vussio](https://vuss.io/high-resolution-wheres-waldo-images/)
-- Character head shots - [candlewick](https://waldo.candlewick.com/)
+- `wally-waving.webp` - Image **"Wally Waving Goodbye transparent PNG"** from [Stick PNG](https://www.stickpng.com/img/cartoons/wally/wally-waving-goodbye).
+- `wally-with-friends.webp` - Image **"a group of three men standing next to each other"** by "BBiDDac" from [Unsplash](https://unsplash.com/photos/a-group-of-three-men-standing-next-to-each-other--2sc8TrF1oQ).
+- `404.webp` - Image **magnifying glass on white table** by "Markus Winkler" from [Unsplash](https://unsplash.com/photos/magnifying-glass-on-white-table-afW1hht0NSs).
+- All the previews and game scenes - [vussio](https://vuss.io/high-resolution-wheres-waldo-images/).
+- Character head shots - [candlewick](https://waldo.candlewick.com/).
+  
 
 
 ### Fonts 
 
-- [Google Fonts](https://fonts.google.com/)
+- [Google Fonts](https://fonts.google.com/).
 
 
 ### Icons
 
-- [svgrepo](https://www.svgrepo.com/)
+- [svgrepo](https://www.svgrepo.com/).
+
+
+### Animations
+
+- `bouncing-circles.svg` from [SVG Backgrounds](https://www.svgbackgrounds.com/elements/animated-svg-preloaders/).
+  
+
+### Sounds
+
+- `applause.mp3` from [pixabay](https://pixabay.com/sound-effects/people-crowd-cheer-and-applause-406644/).
 
 
 ### Resources
