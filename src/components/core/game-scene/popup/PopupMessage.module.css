@@ -21,11 +21,6 @@
   color: var(--clr-white, white);
   font-weight: 600;
   text-align: center;
-  font-size: clamp(
-    var(--space-10, 0.625rem),
-    0.357rem + 0.714vw,
-    var(--space-15, 0.938rem)
-  );
 
   display: flex;
   justify-content: center;
@@ -58,4 +53,12 @@
 
 .nope {
   background-color: var(--clr-accent-5, red);
+}
+
+.message {
+font-size: clamp(
+    var(--space-10, 0.625rem),
+    0.357rem + 0.714vw,
+    var(--space-16, 1rem)
+  );
 }
