@@ -10,20 +10,21 @@ This is a solution to the [Where is Waldo Project](https://www.theodinproject.co
 - [The Odin Project: Where is Waldo (Frontend)](#the-odin-project-where-is-waldo-frontend)
   - [Table of contents](#table-of-contents)
   - [🎯 Overview](#-overview)
-  - [How To Play](#how-to-play)
+  - [🎲 How To Play](#-how-to-play)
   - [🚀 Key Features](#-key-features)
     - [1. Advanced Touch \& Desktop Navigation:](#1-advanced-touch--desktop-navigation)
     - [2. Optimized Game Loop \& State Management:](#2-optimized-game-loop--state-management)
     - [3. Character Tracking:](#3-character-tracking)
     - [4. Score submission:](#4-score-submission)
   - [🖼️ Screenshots](#️-screenshots)
-    - [Desktop:](#desktop)
+    - [🖥️ Desktop:](#️-desktop)
+    - [📱 Mobile:](#-mobile)
   - [🔗 Links](#-links)
   - [🛠️ Tech Stack](#️-tech-stack)
   - [📋 Pre-Requisites](#-pre-requisites)
   - [⚙️ Getting Started](#️-getting-started)
   - [📂 Project Structure](#-project-structure)
-  - [Credits](#credits)
+  - [🙏🏼 Credits](#-credits)
     - [Images](#images)
     - [Fonts](#fonts)
     - [Icons](#icons)
@@ -40,7 +41,7 @@ This is a solution to the [Where is Waldo Project](https://www.theodinproject.co
 
 
 
-## How To Play
+## 🎲 How To Play
 
 
 1. **Select a Scene:** Choose a game scene of your choice from the preview cards on the homepage to start playing
@@ -77,34 +78,63 @@ Option to submit your score after successfully finding all characters in the sce
 ## 🖼️ Screenshots
 
 
-### Desktop:
+### 🖥️ Desktop:
 
 <table>
   <tr>
     <td align="center">
-      <img src="./src/assets/screenshots/Homepage.webp" alt="Homepage with Hero section and Scene previews" width="400">
+      <img src="./src/assets/screenshots/desktop/homepage.webp" alt="Homepage with hero section and scene previews" width="400">
       <br>
       <em>Homepage</em>
     </td>
     <td align="center">
-      <img src="./src/assets/screenshots/Gamepage-1.webp" alt="Game puzzle scene" width="400">
+      <img src="./src/assets/screenshots/desktop/game-image.webp" alt="Game puzzle scene" width="400">
       <br>
       <em>Game Image</em>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="./src/assets/screenshots/Modal.webp" alt="Game completion modal with option to submit score" width="400">
+      <img src="./src/assets/screenshots/desktop/game-modal.webp" alt="Game completion modal with option to submit score" width="400">
       <br>
       <em>Game Complete Modal</em>
     </td>
     <td align="center">
-      <img src="./src/assets/screenshots/Gamepage-2.webp" alt="Top 10 scores leader board" width="400">
+      <img src="./src/assets/screenshots/desktop/game-page.webp" alt="Top 10 scores leader board" width="400">
       <br>
       <em>Leaderboard</em>
     </td>
   </tr>
-  
+</table>
+
+
+### 📱 Mobile:
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="./src/assets/screenshots/mobile/homepage.webp" alt="Homepage with hero section and scene previews" width="400">
+      <br>
+      <em>Homepage</em>
+    </td>
+    <td align="center">
+      <img src="./src/assets/screenshots/mobile/game-image.webp" alt="Game puzzle scene" width="400">
+      <br>
+      <em>Game Image</em>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="./src/assets/screenshots/mobile/game-modal.webp" alt="Game completion modal with option to save score" width="400">
+      <br>
+      <em>Game Complete Modal</em>
+    </td>
+    <td align="center">
+      <img src="./src/assets/screenshots/mobile/leaderboard.webp" alt="Top 10 scores leader board" width="400">
+      <br>
+      <em>Leaderboard</em>
+    </td>
+  </tr>
 </table>
 
 
@@ -191,7 +221,7 @@ Before you begin, make sure you have the following tools installed on your machi
 
 
 
-## Credits
+## 🙏🏼 Credits
 
 
 ### Images
