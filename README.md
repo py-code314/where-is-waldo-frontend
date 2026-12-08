@@ -17,6 +17,7 @@ This is a solution to the [Where is Waldo Project](https://www.theodinproject.co
     - [3. Character Tracking:](#3-character-tracking)
     - [4. Score submission:](#4-score-submission)
   - [🖼️ Screenshots](#️-screenshots)
+    - [Desktop:](#desktop)
   - [🔗 Links](#-links)
   - [🛠️ Tech Stack](#️-tech-stack)
   - [📋 Pre-Requisites](#-pre-requisites)
@@ -76,43 +77,34 @@ Option to submit your score after successfully finding all characters in the sce
 ## 🖼️ Screenshots
 
 
+### Desktop:
+
 <table>
   <tr>
     <td align="center">
-      <img src="" alt="" width="400">
+      <img src="./src/assets/screenshots/Homepage.webp" alt="Homepage with Hero section and Scene previews" width="400">
       <br>
       <em>Homepage</em>
     </td>
     <td align="center">
-      <img src="" alt="" width="400">
+      <img src="./src/assets/screenshots/Gamepage-1.webp" alt="Game puzzle scene" width="400">
       <br>
-      <em>Game page</em>
+      <em>Game Image</em>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="" alt="" width="400">
+      <img src="./src/assets/screenshots/Modal.webp" alt="Game completion modal with option to submit score" width="400">
       <br>
-      <em></em>
+      <em>Game Complete Modal</em>
     </td>
     <td align="center">
-      <img src="" alt="" width="400">
-      <br>
-      <em>Game complete modal</em>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="" alt="" width="400">
-      <br>
-      <em></em>
-    </td>
-    <td align="center">
-      <img src="" alt="" width="400">
+      <img src="./src/assets/screenshots/Gamepage-2.webp" alt="Top 10 scores leader board" width="400">
       <br>
       <em>Leaderboard</em>
     </td>
   </tr>
+  
 </table>
 
 
