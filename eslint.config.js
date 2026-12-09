@@ -1,3 +1,4 @@
+/* Import packages and plug-ins */
 import js from '@eslint/js'
 import globals from 'globals'
 import react from 'eslint-plugin-react'
@@ -11,6 +12,7 @@ export default defineConfig([
   globalIgnores(['dist']),
 
   /* Presets/shareable configs from plug-ins */
+
   // Javascript recommended rules
   js.configs.recommended,
   // React recommended rules
@@ -21,9 +23,11 @@ export default defineConfig([
   reactHooks.configs.flat.recommended,
   // Vite fast refresh
   reactRefresh.configs.vite,
+  // Accessibility related rules
   jsxA11y.flatConfigs.recommended,
 
   /* Main React config block */
+
   {
     files: ['**/*.{js,jsx}'],
     plugins: {
@@ -37,14 +41,15 @@ export default defineConfig([
     rules: {
       // Disable react prop types rule as prop-types is deprecated
       'react/prop-types': 'off',
-      
-      /* Vite React Refresh rules */
+
+      // Vite React Refresh rules
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },
       ],
 
-      /* React plug-in rules */
+      /* React plug-ins rules */
+
       // Disallow usage of button elements without an explicit type attribute
       'react/button-has-type': 'warn',
       // Disallow usage of Array index in keys

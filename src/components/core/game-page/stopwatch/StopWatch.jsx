@@ -1,22 +1,26 @@
-/* -------------------- Styles -------------------- */
+/* ------------------------- Styles ------------------------------- */
 import styles from './StopWatch.module.css'
-/* -------------------- Icons -------------------- */
+/* ------------------------- Icons -------------------------------- */
 import stopwatchIcon from '../../../../assets/icons/icon-stopwatch.svg'
-/* -------------------- Hooks -------------------- */
+/* ------------------------- Hooks -------------------------------- */
 import { useContext, useEffect, useState, useRef } from 'react'
-/* -------------------- Context -------------------- */
+/* ------------------------- Context ------------------------------ */
 import { GameContext } from '../../../../contexts/game/GameContext.jsx'
-/* -------------------- Functions -------------------- */
+/* ------------------------ Functions ----------------------------- */
 import { formatDuration, formatDatetime } from '../../../../utils/index.js'
 
 const StopWatch = () => {
+  // Context
   const { isActive, hasImgError, result } = useContext(GameContext)
-
+  // State
   const [time, setTime] = useState(0)
+  // Refs
   const timeRef = useRef(0)
 
   useEffect(() => {
-    /* Stop stopwatch if the game is over or game session is not successfully created in backend or if there's an error loading the game image */
+    /* Stop stopwatch if the game is over or game session is not
+     successfully created in backend or if there's an error loading
+     the game image */
     if (result.isGameOver || !isActive || hasImgError) return
 
     // Start stopwatch
@@ -50,6 +54,7 @@ const StopWatch = () => {
           height={30}
           aria-hidden="true"
         />
+
         <div className={styles.timeDisplay}>
           <p className={styles.label}>Time</p>
           <p className={styles.time}>

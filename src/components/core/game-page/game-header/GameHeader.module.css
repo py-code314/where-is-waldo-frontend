@@ -2,6 +2,7 @@
   display: flex;
   align-items: center;
   gap: clamp(var(--space-16, 1rem), -0.118rem + 2.353vw, var(--space-32, 2rem));
+
   padding: clamp(
       var(--space-8, 0.5rem),
       0.357rem + 0.714vw,
@@ -52,6 +53,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+
   padding: var(--space-8, 0.5rem) var(--space-16, 1rem);
   border: 1px solid var(--clr-white, white);
   border-radius: var(--radius-5, 0.3125rem);
@@ -89,6 +91,7 @@
     flex-direction: row;
     align-items: center;
     gap: var(--space-8, 0.5rem);
+
     padding: 0;
     border: transparent; /* Remove border  */
   }

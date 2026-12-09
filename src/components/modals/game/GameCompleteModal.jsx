@@ -1,19 +1,19 @@
 /* ---------------------- Styles ---------------------------------- */
 import styles from './GameCompleteModal.module.css'
-/* ---------------------- Icons ---------------------------------- */
+/* ----------------------- Icons ---------------------------------- */
 import closeIcon from '../../../assets/icons/icon-close.svg'
 import successIcon from '../../../assets/icons/icon-success.svg'
 import trophyIcon from '../../../assets/icons/icon-trophy.svg'
 import backIcon from '../../../assets/icons/icon-back.svg'
-/* ---------------------- Hooks ------------------------------ */
+/* ----------------------- Hooks ---------------------------------- */
 import { useCallback, useContext, useState } from 'react'
-/* ---------------------- Context ------------------------------ */
+/* ---------------------- Context --------------------------------- */
 import { GameContext } from '../../../contexts/game/GameContext.jsx'
 /* ---------------------- Components ------------------------------ */
 import { Link } from 'react-router'
 import Button from '../../core/button/Button'
 import SubmitForm from '../../forms/submit/SubmitForm.jsx'
-/* ---------------------- Functions ------------------------------ */
+/* ---------------------- Functions ------------------------------- */
 import { formatDatetime, formatDuration } from '../../../utils/index.js'
 
 const GameCompleteModal = () => {
@@ -64,6 +64,7 @@ const GameCompleteModal = () => {
               height={22}
             />
           </Button>
+
           <div className={styles.content}>
             <div className={styles.subContent}>
               <img
@@ -75,6 +76,8 @@ const GameCompleteModal = () => {
               />
               <p className={styles.successMsg}>All Characters Found!</p>
             </div>
+
+            {/* Time  */}
             <div className={styles.time}>
               <p className={styles.timeText}>Completion Time:</p>
               <time
@@ -91,6 +94,7 @@ const GameCompleteModal = () => {
             )}
 
             <div className={styles.subContent}>
+              {/* Form to save player name  */}
               <SubmitForm
                 setSubmitErrorMsg={setSubmitErrorMsg}
                 handleCloseModal={handleCloseModal}
@@ -113,6 +117,7 @@ const GameCompleteModal = () => {
                   />
                   Home
                 </Link>
+
                 {/* Link to top scores  */}
                 <Button className="scoresBtn" onClick={handleTopScoresClick}>
                   <img

@@ -1,4 +1,4 @@
-/* -------------------- Components -------------------- */
+/* ------------------------ Components ---------------------------- */
 import App from '../App'
 import Homepage from '../pages/home/Homepage'
 import DefaultMainLayout from '../components/layouts/main/DefaultMainLayout'

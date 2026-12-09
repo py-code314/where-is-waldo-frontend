@@ -1,11 +1,13 @@
 .hero {
   position: relative;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
   gap: var(--space-4, 0.25rem);
+
+  text-align: center;
   padding: clamp(
       var(--space-48, 3rem),
       -0.571rem + 9.524vw,

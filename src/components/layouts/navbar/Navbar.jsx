@@ -1,19 +1,19 @@
-/* -------------------- Styles -------------------- */
+/* ------------------------ Styles -------------------------------- */
 import styles from './Navbar.module.css'
-/* -------------------- Icons -------------------- */
+/* ------------------------- Icons -------------------------------- */
 import menuIcon from '../../../assets/icons/icon-menu.svg'
 import closeIcon from '../../../assets/icons/icon-close-1.svg'
-/* -------------------- Hooks -------------------- */
+/* ------------------------- Hooks -------------------------------- */
 import { useCallback, useContext } from 'react'
-/* -------------------- Context -------------------- */
+/* ------------------------ Context ------------------------------- */
 import { NavbarContext } from '../../../contexts/navbar/NavbarContext'
-/* -------------------- Components -------------------- */
+/* ------------------------ Components ---------------------------- */
 import { Link } from 'react-router'
 import Button from '../../core/button/Button'
 
-/* Component for navigation links */
 const Navbar = () => {
-  const {navbarRef, isMenuOpen, setIsMenuOpen} = useContext(NavbarContext)
+  // Context
+  const { navbarRef, isMenuOpen, setIsMenuOpen } = useContext(NavbarContext)
 
   /* Use 'useCallback' to prevent re-renders of the component */
   // Open and close menu on button click and press of 'Enter' and 'Space bar' buttons
@@ -33,9 +33,15 @@ const Navbar = () => {
 
   return (
     <>
-      {/* No need for 'onKeyDown' event handler to open menu because browser fires 'click' event when 'Enter' or 'Space bar' buttons are pressed while 'toggle menu' button is focused. Also, no need to check for 'e.key' as browser generates 'click' event only for those two keys */}
+      {/* No need for 'onKeyDown' event handler to open menu because
+       browser fires 'click' event when 'Enter' or 'Space bar' buttons
+       are pressed while 'toggle menu' button is focused. 
+       Also, no need to check for 'e.key' as browser generates
+       'click' event only for those two keys */}
+
       {/* Add 'onKeyDown' for 'Esc' key as pressing it doesn't fire 'click' event  */}
       <div ref={navbarRef} className={styles.navbarContainer}>
+        {/* Change button image to 'X' when the menu is open  */}
         <Button
           className="menuToggleBtn"
           onClick={handleClick}
@@ -62,6 +68,7 @@ const Navbar = () => {
             />
           )}
         </Button>
+
         {/* Add 'open' class when the 'toggle menu' button is clicked */}
         <nav
           className={`${styles.navbar}  ${isMenuOpen ? styles.open : styles.hidden}`}
@@ -74,8 +81,8 @@ const Navbar = () => {
                 Where&apos;s Wally
               </Link>
             </li>
+
             {/* Inactive links  */}
-            {/* // TODO: Make this a link  */}
             <li className={styles.navItem}>
               <span className={styles.placeholderLink}>Leaderboard</span>
             </li>

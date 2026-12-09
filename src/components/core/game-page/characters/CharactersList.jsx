@@ -1,14 +1,14 @@
-/* -------------------- Styles -------------------- */
+/* -------------------------- Styles ------------------------------ */
 import styles from './CharactersList.module.css'
-/* -------------------- Icons -------------------- */
+/* -------------------------- Icons ------------------------------- */
 import checkmarkIcon from '../../../../assets/icons/icon-checkmark.svg'
-/* -------------------- Hooks -------------------- */
+/* -------------------------- Hooks ------------------------------- */
 import { useContext } from 'react'
-/* -------------------- Context -------------------- */
+/* ------------------------- Context ------------------------------ */
 import { GameContext } from '../../../../contexts/game/GameContext'
 
 const CharactersList = ({ characters }) => {
-  // Data
+  // Characters in the image to be found
   const sceneCharacters = characters.map((character) => character.character)
 
   // Context
@@ -39,6 +39,7 @@ const CharactersList = ({ characters }) => {
                   width={50}
                   height={50}
                 />
+
                 {/* Loop through found characters array and add check marks  */}
                 {foundCharacters.map(
                   (characterId) =>

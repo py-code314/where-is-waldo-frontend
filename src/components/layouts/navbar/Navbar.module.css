@@ -89,6 +89,7 @@
       6.071rem + 7.143vw,
       var(--space-200, 12.5rem)
     );
+
     padding: clamp(
       var(--space-8, 0.5rem),
       0.295rem + 1.026vw,

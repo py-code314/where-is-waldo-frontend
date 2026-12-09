@@ -1,6 +1,7 @@
 .leaderboard {
   width: 70%;
   margin: auto;
+
   display: grid;
   gap: clamp(var(--space-8, 0.5rem), 0.357rem + 0.714vw, var(--space-16, 1rem));
   background-color: var(--clr-white, white);
@@ -12,16 +13,17 @@
     clamp(var(--space-4, 0.25rem), -0.25rem + 2.5vw, var(--space-32, 2rem));
   box-shadow: var(--shadow-3, rgba(0, 0, 0, 0.16) 0px 1px 4px);
   border-radius: var(--radius-5, 00.3125rem);
+
   text-align: center;
 }
 
 .sectionTitle {
-  /* text-align: center; */
   font-size: clamp(
     var(--fs-20, 1.25rem),
     1.036rem + 1.071vw,
     var(--fs-32, 2rem)
   );
+
   /* Apply gradient color to section title */
   background: linear-gradient(
     90deg,
@@ -76,6 +78,7 @@ td {
   );
 }
 
+/* Don't add border bottom to last row */
 .row:not(:last-child) {
   border-block-end: 0.1px solid var(--clr-black, black);
 }

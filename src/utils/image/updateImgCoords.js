@@ -4,7 +4,7 @@ export const getUpdatedImgCoords = (
   gameBoardRef,
   imgContainerRef,
   imgContainerPosition,
-  startRef,
+  startRef
 ) => {
   // Get wrapper's width and height
   const gameBoard = gameBoardRef.current
@@ -13,12 +13,10 @@ export const getUpdatedImgCoords = (
 
   const gameBoardRect = gameBoardRef.current.getBoundingClientRect()
 
-  // Get image's width and height
   const imgContainer = imgContainerRef.current
   const imgContainerWidth = imgContainer.width
   const imgContainerHeight = imgContainer.height
 
-  // Get scaled imgContainer's width and height
   const currentScale = imgContainerPosition.scale
   const scaledImgContainerWidth = imgContainerWidth * currentScale
   const scaledImgContainerHeight = imgContainerHeight * currentScale

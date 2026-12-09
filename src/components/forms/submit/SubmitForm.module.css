@@ -16,12 +16,12 @@
 
 .formLabel {
   display: block;
-
   margin-block: clamp(
     var(--space-4, 0.25rem),
     0.071rem + 0.476vw,
     var(--space-8, 0.5rem)
   );
+
   font-size: clamp(
     var(--space-12, 0.75rem),
     0.571rem + 0.476vw,
@@ -57,6 +57,7 @@
     0.071rem + 0.476vw,
     var(--space-8, 0.5rem)
   );
+
   padding: 8px 8px 8px 0;
 }
 

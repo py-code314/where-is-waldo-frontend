@@ -1,6 +1,6 @@
-/* -------------------- Styles -------------------- */
+/* --------------------------- Styles ----------------------------- */
 import styles from './Homepage.module.css'
-/* -------------------- Components -------------------- */
+/* ------------------------- Components --------------------------- */
 import { Outlet } from 'react-router'
 
 /* Component to display homepage */

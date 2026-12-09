@@ -2,12 +2,12 @@
 import styles from './GameScene.module.css'
 /* ------------------------- Icons -------------------------------- */
 import reloadIcon from '../../../../assets/icons/icon-reload.svg'
-/* ------------------------- Sounds -------------------------------- */
+/* ------------------------- Sounds ------------------------------- */
 import applause from '../../../../assets/sounds/applause.mp3'
 /* ------------------------- Hooks -------------------------------- */
 import { useEffect, useState, useRef, useContext, useCallback } from 'react'
 import useSound from 'use-sound'
-/* -------------------- Context -------------------- */
+/* ------------------------- Context ------------------------------ */
 import { SceneDataContext } from '../../../../contexts/game-scene/SceneDataContext.jsx'
 import { GameContext } from '../../../../contexts/game/GameContext.jsx'
 /* ------------------------- Components --------------------------- */
@@ -15,18 +15,18 @@ import PopupMessage from '../../../core/game-scene/popup/PopupMessage'
 import Dropdown from '../../../core/game-scene/dropdown/Dropdown'
 import GameImage from '../../../core/game-scene/image/GameImage'
 import Target from '../../../core/game-scene/target/Target'
+import Button from '../../button/Button.jsx'
 /* ------------------------- Functions ---------------------------- */
 import {
   validateCharacterClick,
   getUpdatedImgCoords,
 } from '../../../../utils/index.js'
-import Button from '../../button/Button.jsx'
 
 const GameScene = ({ setErrorMsg }) => {
   // Context
-  const { setResult, sessionId } = useContext(GameContext)
+  const { setResult, sessionId, isActive, setIsActive, hasImgError } =
+    useContext(GameContext)
   const { sceneId } = useContext(SceneDataContext)
-  const { isActive, setIsActive, hasImgError } = useContext(GameContext)
 
   /* ----------------------- State -------------------------------- */
 
@@ -45,7 +45,7 @@ const GameScene = ({ setErrorMsg }) => {
   // Track image click coordinates
   const [imgClickCoords, setImgClickCoords] = useState({ x: 0, y: 0 })
 
-  /* Place dropdown, popup and target completely off the screen
+  /* Place dropdown, popup and target completely off screen
     to prevent flashing of those elements which can happen sometimes */
   const [dropdownPosition, setDropdownPosition] = useState({
     x: -9999,
@@ -57,7 +57,10 @@ const GameScene = ({ setErrorMsg }) => {
   })
   const [popupPosition, setPopupPosition] = useState({ x: -9999, y: -9999 })
 
+  const [play] = useSound(applause)
+
   /* ----------------------- Refs --------------------------------- */
+  /* Use refs to prevent unnecessary re-renders */
   const imgRef = useRef(null)
   const imgContainerRef = useRef(null)
   const gameBoardRef = useRef(null)
@@ -65,12 +68,8 @@ const GameScene = ({ setErrorMsg }) => {
   const targetRef = useRef(null)
   const popupRef = useRef(null)
 
-  const [play] = useSound(applause)
-
-  /* Use refs to prevent unnecessary re-renders */
-
   /* ----------------------- Desktop ------------------------------ */
-  // Use a ref to store the starting drag coordinates persistently
+  // Use a ref to store and update starting drag coordinates persistently
   const dragStartRef = useRef({ x: 0, y: 0 })
 
   /* ---------------------- Touch screens ------------------------- */
@@ -118,12 +117,10 @@ const GameScene = ({ setErrorMsg }) => {
       const gameBoardWidth = gameBoard.clientWidth
       const gameBoardHeight = gameBoard.clientHeight
 
-      // Get image container's width and height
       const imgContainer = imgContainerRef.current.getBoundingClientRect()
       const imgContainerWidth = imgContainer.width
       const imgContainerHeight = imgContainer.height
 
-      // Get scaled width and height
       const scaledImgContainerWidth = imgContainerWidth * newScale
       const scaledImgContainerHeight = imgContainerHeight * newScale
 
@@ -182,6 +179,7 @@ const GameScene = ({ setErrorMsg }) => {
         prevDifferenceRef.current = null
       } else if (e.touches.length === 2) {
         // Two finger touch (zoom to pinch)
+
         setIsPanning(false)
 
         const touchOne = e.touches[0]
@@ -212,11 +210,12 @@ const GameScene = ({ setErrorMsg }) => {
     }
 
     const handleTouchMove = (e) => {
-      // Prevent ghost image (dragging)
+      // Prevent ghost image because of dragging
       // Prevent default page zooming behavior of browser (pinch to zoom)
       /* This also prevents 'click' event from firing and in turn 
       prevents display of dropdown after panning the image */
       e.preventDefault()
+
       // Image panning with one finger touch
       if (e.touches.length === 1) {
         const touchOne = e.touches[0]
@@ -324,7 +323,6 @@ const GameScene = ({ setErrorMsg }) => {
             const imgContainerWidth = imgContainerRect.width
             const imgContainerHeight = imgContainerRect.height
 
-            // Get scaled image's width and height
             const scaledImgContainerWidth = imgContainerWidth * newScale
             const scaledImgContainerHeight = imgContainerHeight * newScale
 
@@ -519,14 +517,13 @@ const GameScene = ({ setErrorMsg }) => {
     dropdown */
   const handleImageClick = useCallback(
     (e) => {
-      // Don't show dropdown after panning the image
-      // if (isDragging) return
+      // Don't show dropdown after panning the image or if the game is over
       if (isDragging || !isActive) return
 
       const gameBoardRect = gameBoardRef.current.getBoundingClientRect()
       const dropdown = dropdownRef.current
       /* Using 'imgRect' variable instead of 'imgContainerRect' for
-    convenience as their values are same */
+       convenience as their values are same */
       const imgRect = e.target.getBoundingClientRect()
 
       // Get click positions relative to browser
@@ -536,24 +533,19 @@ const GameScene = ({ setErrorMsg }) => {
       /* -------------------- Click coordinates --------------------- */
 
       /* Get click co-ordinates relative to image to find characters at
-     any zoom level */
+       any zoom level */
       const imgClickX = clientX - imgRect.left
       const imgClickY = clientY - imgRect.top
 
       /* Normalize to percentage of width and height instead of absolute 
-     values for different screen widths which also works for zoom */
-      // const xPercent = (imgClickX / imgRect.width) * 100
-      // const yPercent = (imgClickY / imgRect.height) * 100
-
+       values for different screen widths which also works for zoom */
       const xPercent = Math.floor((imgClickX / imgRect.width) * 10000) / 100
-      // console.log("🚀 ~ handleImageClick ~ xPercent:", xPercent)
       const yPercent = Math.floor((imgClickY / imgRect.height) * 10000) / 100
-      // console.log("🚀 ~ handleImageClick ~ yPercent:", yPercent)
 
       /* -------------------- Dropdown ------------------------------ */
 
       /* Get click co-ordinates relative to wrapper to place dropdown
-     at the click position */
+       at the click position */
       const clickX = clientX - gameBoardRect.left
       const clickY = clientY - gameBoardRect.top
 
@@ -561,7 +553,7 @@ const GameScene = ({ setErrorMsg }) => {
       const dropdownHeight = dropdown.clientHeight
 
       /* Calculate the remaining width and height of wrapper
-    from click position */
+      from click position */
       const widthDiff = gameBoardRect.right - clientX
       const heightDiff = gameBoardRect.bottom - clientY
 
@@ -577,7 +569,7 @@ const GameScene = ({ setErrorMsg }) => {
       }
 
       /* Get raw pixels which can be used to calculate the position at
-    render time */
+      render time */
       const unscaledX =
         (dropdownX - imgContainerPosition.x) / imgContainerPosition.scale
       const unscaledY =
@@ -593,7 +585,7 @@ const GameScene = ({ setErrorMsg }) => {
       /* --------------------- Setter functions --------------------- */
 
       /* Reset dropdown position on every second click to prevent 
-    scroll bars when screen width changes from wide to narrow */
+       scroll bars when screen width changes from wide to narrow */
       if (imgClick) {
         setDropdownPosition((prevDropdownPosition) => ({
           ...prevDropdownPosition,
@@ -613,7 +605,7 @@ const GameScene = ({ setErrorMsg }) => {
         }))
 
         /* Save unscaled values to recalculate position on every click
-      because it is outside of image container */
+         because it is outside of image container */
         setDropdownPosition((prevDropdownPosition) => ({
           ...prevDropdownPosition,
           x: unscaledX,
@@ -634,11 +626,9 @@ const GameScene = ({ setErrorMsg }) => {
   )
 
   /* Show success or fail message after player chooses a character */
-  // console.log("🚀 ~ GameScene ~ sessionId:", sessionId)
   const handleCharacterClick = useCallback(
     async (characterId) => {
-      // Validate click coordinated on backend and get character data and it's match status
-      // console.log('🚀 ~ GameScene ~ sessionId:', sessionId)
+      // Validate click coordinates on backend and get character data and it's match status
       const data = await validateCharacterClick(
         characterId,
         sceneId,
@@ -647,10 +637,9 @@ const GameScene = ({ setErrorMsg }) => {
         setIsActive,
         sessionId
       )
-      // console.log('🚀 ~ handleCharacterClick ~ data:', data)
 
       if (data) {
-        // Disable play (image clicks) if 'isGameOver' true
+        // Disable play (image clicks) if the game is over
         if (data.isGameOver) {
           setIsActive(false)
           // Play applause sound when the game is over
@@ -663,12 +652,12 @@ const GameScene = ({ setErrorMsg }) => {
         const popupHeight = popup.clientHeight
 
         /* Place popup in the top middle of game board and then center it
-    using 'translateX' */
+         using 'translateX' */
         const popupX = gameBoardRect.width / 2 - popupWidth / 2
         let popupY = 0
 
         /* Save validation result in a state and place it at App 
-    level so that all children can access it */
+         level so that all children can access it */
         setResult((prevResult) => ({
           ...prevResult,
           isMatch: data.isMatch,
@@ -685,7 +674,7 @@ const GameScene = ({ setErrorMsg }) => {
           y: popupY,
         }))
 
-        /* Hide popup message after 1 second */
+        /* Hide popup message after 2 seconds */
         const resetPopup = () => {
           setIsOption(false)
 
@@ -701,8 +690,8 @@ const GameScene = ({ setErrorMsg }) => {
         window.setTimeout(resetPopup, 2000)
       }
 
-      /* Reset for both data is 'true' and is 'undefined' because
-    of backend errors */
+      /* Reset if data is 'true' or 'undefined' (because
+       of backend errors) */
       setDropdownPosition((prevDropdownPosition) => ({
         ...prevDropdownPosition,
         x: -9999,
@@ -756,11 +745,7 @@ const GameScene = ({ setErrorMsg }) => {
                 <p className={styles.imgErrorMsg}>
                   Failed to load the image. Please check your connection.
                 </p>
-                <Button
-                  className="retryBtn"
-                  onClick={handleRetry}
-                  // onClick={() => window.location.reload()}
-                >
+                <Button className="retryBtn" onClick={handleRetry}>
                   <img
                     src={reloadIcon}
                     alt=""
@@ -781,15 +766,10 @@ const GameScene = ({ setErrorMsg }) => {
                 handleImageClick={handleImageClick}
               />
             )}
-
-            {/* Popup message  */}
-            <PopupMessage
-              isOption={isOption}
-              popupPosition={popupPosition}
-              popupRef={popupRef}
-            />
           </div>
 
+          {/* Place popup message outside image container so that 
+            it is visible even when the image is zoomed in  */}
           <PopupMessage
             isOption={isOption}
             popupPosition={popupPosition}
@@ -805,7 +785,8 @@ const GameScene = ({ setErrorMsg }) => {
           imgContainerPosition={imgContainerPosition}
         />
 
-        {/* Place dropdown out of hidden container to make it overflow  */}
+        {/* Place dropdown out of hidden container to make it overflow
+          when clicked on edges of image  */}
         <Dropdown
           imgContainerRef={imgContainerRef}
           imgClick={imgClick}

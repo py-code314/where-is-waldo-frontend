@@ -1,4 +1,4 @@
-/* Dictionary like look-up object for user friendly messages */
+/* Dictionary like look-up object for user friendly error messages */
 export const ERROR_MESSAGES = {
   // Validation errors
   'Each scene ID must be a positive integer.':

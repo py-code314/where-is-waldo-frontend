@@ -50,6 +50,7 @@
   );
   background-color: var(--clr-white, white);
   border-radius: var(--radius-round, 50%);
+
   width: clamp(
     var(--space-34, 2.125rem),
     1.054rem + 2.857vw,
@@ -74,6 +75,7 @@
   position: absolute;
   right: -5px;
   top: 0;
+
   width: clamp(
     var(--space-12, 0.75rem),
     0.393rem + 0.952vw,
@@ -95,6 +97,7 @@
   font-weight: 600;
 }
 
+/* Hide text on narrow screens for stylistic purposes */
 @media (max-width: 33.75rem /* 540px  */) {
   .mobileHidden {
     display: none;

@@ -1,6 +1,6 @@
-/* -------------------- Styles -------------------- */
+/* ------------------------ Styles -------------------------------- */
 import styles from './DefaultMainLayout.module.css'
-/* -------------------- Components -------------------- */
+/* ---------------------- Components ------------------------------ */
 import Hero from '../../sections/hero/Hero'
 import SceneSelection from '../../sections/scenes/SceneSelection'
 

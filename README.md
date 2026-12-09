@@ -44,13 +44,13 @@ This is a solution to the [Where is Waldo Project](https://www.theodinproject.co
 ## 🎲 How To Play
 
 
-1. **Select a Scene:** Choose a game scene of your choice from the preview cards on the homepage to start playing
-2. **Timer:** A stopwatch starts automatically the moment the game scene loads. Find all listed characters as fast as possible to secure a spot on the Top 10 leaderboard
-3. **Navigate the Image (Desktop):** Use your mouse wheel or touchpad to zoom in and out. Click and drag to pan across the map and inspect details closely
-4. **Navigate the Image (Mobile & Touch):** Use standard pinch-to-zoom gestures to zoom in and out, and drag a single finger to pan across the screen
+1. **Select a Scene:** Choose a game scene of your choice from the preview cards on the homepage to start playing.
+2. **Timer:** A stopwatch starts automatically the moment the game scene loads. Find all listed characters as fast as possible to secure a spot on the Top 10 leaderboard.
+3. **Navigate the Image (Desktop):** Use your mouse wheel or touchpad to zoom in and out. Click and drag to pan across the map and inspect details closely.
+4. **Navigate the Image (Mobile & Touch):** Use standard pinch-to-zoom gestures to zoom in and out, and drag a single finger to pan across the screen.
 5. **Tag a Character:** Click or tap anywhere on the image to open the dropdown character menu, then select the character you believe is a match. A visual indicator will confirm your match!
-6. **Target List Tracker:** Track the number of characters you've found after each play in the section above the image
-7. **Victory & Score Saving:** The timer stops the exact moment you find the final character. A completion modal will immediately appear showing your final time, allowing you to submit your score to the leaderboard
+6. **Target List Tracker:** Track the number of characters you've found after each play in the section above the image.
+7. **Victory & Score Saving:** The timer stops the exact moment you find the final character. A completion modal will immediately appear showing your final time, allowing you to submit your score to the leaderboard.
 
 
 
@@ -59,15 +59,15 @@ This is a solution to the [Where is Waldo Project](https://www.theodinproject.co
 
 ### 1. Advanced Touch & Desktop Navigation:
 
-Custom coordinate-tracking system that supports smooth mouse wheel zoom, drag-to-pan, single-finger panning, and two finger pinch-to-zoom for seamless exploration across both desktop and mobile devices
+Custom coordinate-tracking system that supports smooth mouse wheel zoom, drag-to-pan, single-finger panning, and two finger pinch-to-zoom for seamless exploration across both desktop and mobile devices.
 
 ### 2. Optimized Game Loop & State Management:
 
-High-performance local stopwatch architecture utilizing `useRef` to sync timing data without triggering heavy, app-wide re-renders every second
+High-performance local stopwatch architecture utilizing `useRef` to sync timing data without triggering heavy, app-wide re-renders every second.
 
 ### 3. Character Tracking:
 
-Track characters to know exactly how many characters left to be found. Temporary popup message displays a successful or failure message after each play. Each successful play adds visual indicators via a check mark next to the character image and updates the number in tracking counter 
+Track characters to know exactly how many characters left to be found. Temporary popup message displays a successful or failure message after each play. Each successful play adds visual indicators via a check mark next to the character image and updates the number in tracking counter .
 
 ### 4. Score submission:
 
@@ -171,11 +171,11 @@ Before you begin, make sure you have the following tools installed on your machi
 ## ⚙️ Getting Started
 
 
-1. Run `git clone https://github.com/py-code314/where-is-waldo-frontend` to clone the repository
-2. Run `cd where-is-waldo-frontend` to navigate to the project directory
-3. Run `npm install` to install dependencies
-4. Create `.env` file and configure the required environment variables based on the `.env.sample` file
-5. Run `npm run dev` to start the development server
+1. Run `git clone https://github.com/py-code314/where-is-waldo-frontend` to clone the repository.
+2. Run `cd where-is-waldo-frontend` to navigate to the project directory.
+3. Run `npm install` to install dependencies.
+4. Create `.env` file and configure the required environment variables based on the `.env.sample` file.
+5. Run `npm run dev` to start the development server.
 
 
 
@@ -256,7 +256,7 @@ Before you begin, make sure you have the following tools installed on your machi
 
 ### Resources
 
-- Box shadows - [CSS Scan](https://getcssscan.com/css-box-shadow-examples)
-- Target animation - [cssloaders](https://cssloaders.github.io/)
+- Box shadows - [CSS Scan](https://getcssscan.com/css-box-shadow-examples).
+- Target animation - [cssloaders](https://cssloaders.github.io/).
   
 

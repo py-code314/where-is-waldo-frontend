@@ -1,15 +1,15 @@
-/* -------------------- Styles -------------------- */
+/* ------------------------ Styles -------------------------------- */
 import styles from './GamePage.module.css'
-/* -------------------- Loaders -------------------- */
+/* ------------------------ Loaders ------------------------------- */
 import bouncingCircles from '../../assets/loaders/bouncing-circles.svg'
 /* ------------------------- Hooks -------------------------------- */
 import { useEffect, useState, useRef, useCallback } from 'react'
 import { useParams } from 'react-router'
 import { useFetchData } from '../../hooks/useFetchData'
-/* -------------------- Context -------------------- */
+/* ------------------------- Context ------------------------------ */
 import { SceneDataContext } from '../../contexts/game-scene/SceneDataContext'
 import { GameContext } from '../../contexts/game/GameContext'
-/* -------------------- Components -------------------- */
+/* ------------------------- Components --------------------------- */
 import Button from '../../components/core/button/Button'
 import GameHeader from '../../components/core/game-page/game-header/GameHeader'
 import GameScene from '../../components/core/game-page/game-scene/GameScene'
@@ -19,12 +19,14 @@ import ErrorMessage from '../../components/core/error/ErrorMessage'
 import HowToPlay from '../../components/core/game-page/how-to/HowToPlay'
 import LeaderBoard from '../../components/core/game-page/leaderboard/LeaderBoard'
 import GameCompleteModal from '../../components/modals/game/GameCompleteModal'
-/* -------------------- Data -------------------- */
+/* --------------------------- Data ------------------------------- */
 import { ERROR_MESSAGES } from '../../errors/errorMessages'
 
 const GamePage = () => {
+  // Params
   let { sceneId } = useParams()
   sceneId = Number(sceneId)
+  // Refs
   const howToRef = useRef(null)
   const modalRef = useRef(null)
   const leaderBoardRef = useRef(null)
@@ -41,7 +43,6 @@ const GamePage = () => {
   const [isActive, setIsActive] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
   const [hasImgError, setHasImgError] = useState(false)
-
   const [result, setResult] = useState({
     isMatch: false,
     characterId: 0,
@@ -66,7 +67,7 @@ const GamePage = () => {
     }
   }, [result.isGameOver])
 
-  // Send scene id to backend
+  // Send scene id to backend to create a session
   useEffect(() => {
     const fetchSessionData = async () => {
       try {
@@ -77,17 +78,15 @@ const GamePage = () => {
           },
           body: JSON.stringify({ sceneId }),
         })
-        // console.log('🚀 ~ fetchSessionData ~ response:', response)
 
         const data = await response.json()
-        // console.log('🚀 ~ fetchSessionData ~ data:', data)
         if (!response.ok) {
+          // Backend error message
           const backendMsg =
             Array.isArray(data?.errors) && data.errors.length > 0
               ? data.errors[0].msg
               : data?.errorCode
-          // console.log('🚀 ~ fetchSessionData ~ backendMsg:', backendMsg)
-          // User friendly error message
+          // Convert backend error message into user friendly error message
           let errorMsg =
             ERROR_MESSAGES[backendMsg] ||
             'An unexpected error occurred. Please try again.'
@@ -98,6 +97,8 @@ const GamePage = () => {
         }
 
         setSessionId(data.sessionData.id)
+
+        // Start play (enable image clicks) only if a session is created in backend
         if (data.sessionData.status === 'ACTIVE') {
           setIsActive(true)
         }
@@ -106,8 +107,6 @@ const GamePage = () => {
 
         setErrorMsg('Something went wrong. Please try again.')
       }
-      // finally {
-      // }
     }
     fetchSessionData()
   }, [sceneId, sessionEndpoint, setSessionId])
@@ -141,18 +140,17 @@ const GamePage = () => {
       </div>
     )
 
-  // Data
+  // Scene data for the game page
   const { scene } = data
-  // console.log('🚀 ~ GamePage ~ scene:', scene)
-  const { title, description, difficulty, imageUrl, imageAlt, characters } = scene
-  // console.log('🚀 ~ GamePage ~ characters:', characters)
+  const { title, description, difficulty, imageUrl, imageAlt, characters } =
+    scene
   const sceneCharacters = characters.map((character) => character.character)
-
 
   return (
     <>
       <div className={styles.gamePage}>
         <title>Where&apos;s Wally | Scene</title>
+
         <GameContext value={{ isActive, hasImgError, result }}>
           <GameHeader
             title={title}
@@ -162,6 +160,7 @@ const GamePage = () => {
           <CharactersList characters={characters} />
         </GameContext>
 
+        {/* Display backend error message  */}
         {errorMsg && (
           <div className={styles.errorBanner}>
             <p className={styles.errorMsg}>{errorMsg}</p>
@@ -169,9 +168,11 @@ const GamePage = () => {
         )}
 
         <div className={styles.gameSceneContainer}>
+          {/* How to play button  */}
           <Button className="howToBtn" onClick={handleClick}>
             <span className={styles.thinkingEmoji}>🤔</span>How to Play?
           </Button>
+
           <SceneDataContext
             value={{ sceneId, imageUrl, imageAlt, sceneCharacters }}>
             <GameContext
@@ -186,12 +187,12 @@ const GamePage = () => {
                 setErrorMsg,
               }}>
               {/* Game image  */}
-
               <GameScene />
             </GameContext>
           </SceneDataContext>
         </div>
 
+        {/* Instructions for playing the game  */}
         <HowToPlay howToRef={howToRef} />
 
         {currentRank > 0 && (
@@ -210,6 +211,7 @@ const GamePage = () => {
           </div>
         )}
 
+        {/* Top 10 scores table  */}
         <GameContext value={{ isNewScore, leaderBoardRef }}>
           <LeaderBoard />
         </GameContext>

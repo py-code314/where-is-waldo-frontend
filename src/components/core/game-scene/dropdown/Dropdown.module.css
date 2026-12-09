@@ -25,7 +25,6 @@
   transition:
     opacity 300ms ease-in,
     transform 300ms ease-in;
-    
 }
 
 /* Show dropdown */
@@ -42,10 +41,11 @@
     -0.143rem + 0.714vw,
     var(--space-8, 0.5rem)
   );
+  border-block-end: 1px solid white;
+
   text-align: center;
   font-weight: 600;
   text-transform: uppercase;
-  border-block-end: 1px solid white;
   font-size: clamp(
     var(--space-10, 0.625rem),
     0.357rem + 0.714vw,

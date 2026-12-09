@@ -25,6 +25,7 @@
     -0.054rem + 0.476vw,
     var(--space-6, 0.375rem)
   );
+
   text-align: center;
   font-weight: 600;
   font-size: clamp(
@@ -63,6 +64,7 @@
     )
     clamp(var(--space-12, 0.75rem), 0.214rem + 1.429vw, var(--space-24, 1.5rem));
   border-radius: var(--radius-10, 00.625rem);
+
   font-size: clamp(
     var(--space-12, 0.75rem),
     0.571rem + 0.476vw,
@@ -81,6 +83,7 @@
     )
     clamp(var(--space-12, 0.75rem), 0.214rem + 1.429vw, var(--space-24, 1.5rem));
   border-radius: var(--radius-5, 0.3125rem);
+
   font-size: clamp(
     var(--space-12, 0.75rem),
     0.571rem + 0.476vw,
@@ -88,6 +91,7 @@
   );
   font-weight: 600;
   color: var(--clr-white, white);
+
   display: flex;
   align-items: center;
   gap: var(--space-8, 0.5rem);
@@ -115,6 +119,7 @@
     )
     clamp(var(--space-12, 0.75rem), 0.214rem + 1.429vw, var(--space-24, 1.5rem));
   border-radius: var(--radius-5, 0.3125rem);
+
   font-size: clamp(
     var(--space-12, 0.75rem),
     0.571rem + 0.476vw,
@@ -122,19 +127,24 @@
   );
   font-weight: 600;
   color: var(--clr-white, white);
-  align-self: center;
 
+  align-self: center;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-4, 0.25rem);
 
+  /* Update focus styles */
   outline-color: var(--clr-accent-5, crimson);
-  outline-offset: 2px;
+  outline-offset: var(--space-2, 0.125rem);
 }
 
 /* Styles for thinking emoji */
 .howToBtn span {
-  font-size: clamp(0.875rem, 0.804rem + 0.357vw, 1.125rem);
+  font-size: clamp(
+    var(--space-14, 0.875rem),
+    0.804rem + 0.357vw,
+    var(--space-18, 1.125rem)
+  );
 }
 
 .scoresBtn {
@@ -147,6 +157,7 @@
     0.107rem + 0.714vw,
     var(--space-12, 0.75rem)
   );
+
   margin-block-start: (--space-8, 0.5rem);
   background-color: var(--clr-accent-2, midnightblue);
   padding: clamp(
@@ -156,6 +167,7 @@
     )
     clamp(var(--space-12, 0.75rem), 0.214rem + 1.429vw, var(--space-24, 1.5rem));
   border-radius: var(--radius-10, 00.625rem);
+
   font-size: clamp(
     var(--space-12, 0.75rem),
     0.571rem + 0.476vw,

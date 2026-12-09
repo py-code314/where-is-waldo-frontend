@@ -1,4 +1,4 @@
-/* -------------------- Styles -------------------- */
+/* ------------------------- Styles ------------------------------- */
 import styles from './HowToPlay.module.css'
 
 const HowToPlay = ({ howToRef }) => {
@@ -6,6 +6,7 @@ const HowToPlay = ({ howToRef }) => {
     <>
       <section ref={howToRef} className={styles.howTo}>
         <h2 className={styles.sectionTitle}>How to Play</h2>
+
         {/* Instructions  */}
         <div className={styles.instructions}>
           <p>
@@ -21,6 +22,7 @@ const HowToPlay = ({ howToRef }) => {
         </div>
 
         <h3 className={styles.subTitle}>Tips to Play</h3>
+
         {/* Tips  */}
         <ul className={styles.tips}>
           <li>

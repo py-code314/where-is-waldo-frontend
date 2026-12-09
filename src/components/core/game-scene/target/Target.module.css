@@ -10,6 +10,7 @@
     var(--space-16, 1rem)
   );
   border-radius: var(--radius-round, 50%);
+
   display: block;
   position: relative;
   background: var(--clr-target-animation, red);
@@ -43,6 +44,7 @@
   z-index: 999;
 }
 
+/* Animation */
 @keyframes ripple {
   0% {
     transform: scale(1);

@@ -1,11 +1,11 @@
-/* -------------------- Styles -------------------- */
+/* -------------------------- Styles ------------------------------ */
 import styles from './ScenePreview.module.css'
-/* -------------------- Components -------------------- */
+/* ------------------------ Components ---------------------------- */
 import { Link } from 'react-router'
 
 /* Display previews of each scene */
 const ScenePreview = ({ cardData }) => {
-  // Data
+  // Scene data for preview
   const { title, description, previewUrl, previewAlt, difficulty, characters } =
     cardData
   const sceneCharacters = characters.map((character) => character.character)
@@ -23,12 +23,14 @@ const ScenePreview = ({ cardData }) => {
               {difficulty}
             </span>
           </div>
+
           <div className={styles.cardContent}>
             {/* Short summary of the scene  */}
             <div className={styles.textContent}>
               <h3 className={styles.title}>{title}</h3>
               <p className={styles.description}>{description}</p>
             </div>
+
             {/* Head shots of characters  */}
             <div className={styles.characters}>
               {sceneCharacters.map((sceneCharacter) => (

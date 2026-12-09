@@ -28,7 +28,7 @@
 
   /* Apply gradient color to section title */
   background: linear-gradient(
-   90deg,
+    90deg,
     hsl(3deg 98% 44%) 0%,
     hsl(2deg 97% 43%) 8%,
     hsl(1deg 95% 43%) 17%,
@@ -48,18 +48,19 @@
 }
 
 .description {
-  text-align: center;
   max-width: var(--space-800, 50rem);
   margin: auto;
-  font-size: clamp(
-    var(--space-12, 0.75rem),
-    0.571rem + 0.476vw,
-    var(--space-16, 1rem)
-  );
   margin-block-end: clamp(
     var(--space-8, 0.5rem),
     -0.571rem + 2.857vw,
     var(--space-32, 2rem)
+  );
+
+  text-align: center;
+  font-size: clamp(
+    var(--space-12, 0.75rem),
+    0.571rem + 0.476vw,
+    var(--space-16, 1rem)
   );
 }
 
@@ -79,8 +80,16 @@
 }
 
 .loader {
-  width: clamp(var(--space-50, 3.125rem), 2.232rem + 2.381vw, var(--space-70, 4.375rem));
-  height: clamp(var(--space-50, 3.125rem), 2.232rem + 2.381vw, var(--space-70, 4.375rem));
+  width: clamp(
+    var(--space-50, 3.125rem),
+    2.232rem + 2.381vw,
+    var(--space-70, 4.375rem)
+  );
+  height: clamp(
+    var(--space-50, 3.125rem),
+    2.232rem + 2.381vw,
+    var(--space-70, 4.375rem)
+  );
   justify-self: center;
 }
 
@@ -100,5 +109,9 @@
 }
 
 .note span {
-  font-size: clamp(var(--space-16, 1rem), 0.821rem + 0.476vw, var(--space-20, 1.25rem));
+  font-size: clamp(
+    var(--space-16, 1rem),
+    0.821rem + 0.476vw,
+    var(--space-20, 1.25rem)
+  );
 }

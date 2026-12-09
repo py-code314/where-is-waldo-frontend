@@ -1,4 +1,4 @@
-/* -------------------- Styles -------------------- */
+/* ------------------------- Styles ------------------------------- */
 import styles from './Button.module.css'
 
 /* Reusable button component */

@@ -1,4 +1,4 @@
-/* -------------------- Data -------------------- */
+/* -------------------------- Data -------------------------------- */
 import { ERROR_MESSAGES } from '../../errors/errorMessages'
 
 export const validateCharacterClick = async (
@@ -17,12 +17,6 @@ export const validateCharacterClick = async (
   const xCoord = clickCoords.x
   const yCoord = clickCoords.y
 
-  // const clickData = {
-  //   sceneId: '',
-  //   characterId: 'hello',
-  //   x: -1.1,
-  //   y: 'hello',
-  // }
   const clickData = {
     sceneId,
     characterId,
@@ -30,9 +24,9 @@ export const validateCharacterClick = async (
     clickY: yCoord,
     sessionId,
   }
-  // console.log("🚀 ~ isCharacterFound ~ clickData:", clickData)
 
   try {
+    // Send click data to backend for validation
     const response = await fetch(verifyEndPoint, {
       method: 'POST',
       headers: {
@@ -40,27 +34,24 @@ export const validateCharacterClick = async (
       },
       body: JSON.stringify(clickData),
     })
-    // console.log('🚀 ~ fetchValidationData ~ response:', response)
 
     const data = await response.json()
-    // console.log("🚀 ~ validateCharacterClick ~ data:", data)
 
     if (!response.ok) {
       const isInvalidClickData =
         Array.isArray(data?.errors) && data.errors.length > 0
       const backendMsg = isInvalidClickData ? 'Bad Input' : data?.errorCode
-      // console.log('🚀 ~ isCharacterFound ~ backendMsg:', backendMsg)
 
       // Show user friendly error message
       let errorMsg =
         ERROR_MESSAGES[backendMsg] ||
         'An unexpected error occurred. Please try again.'
 
-      /* Show only error message if input backend validation
-      fails. Don't stop game play, allow player to continue playing */
+      /* Show error message if input backend validation fails. 
+      Don't stop game play, allow player to continue playing */
       setErrorMsg(errorMsg)
 
-      /* Stop game play if there are any critical backend errors (disable clicks on the game image) */
+      /* Stop game play (disable image clicks) if there are any critical backend errors  */
       if (!isInvalidClickData) {
         setIsActive(false)
       }

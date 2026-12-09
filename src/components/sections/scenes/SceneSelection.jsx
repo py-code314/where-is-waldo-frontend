@@ -1,15 +1,15 @@
-/* -------------------- Styles -------------------- */
+/* -------------------------- Styles ------------------------------ */
 import styles from './SceneSelection.module.css'
-/* -------------------- Loaders -------------------- */
+/* -------------------------- Loaders ----------------------------- */
 import bouncingCircles from '../../../assets/loaders/bouncing-circles.svg'
-/* -------------------- Hooks -------------------- */
+/* --------------------------- Hooks ------------------------------ */
 import { useFetchData } from '../../../hooks/useFetchData'
-/* -------------------- Components -------------------- */
+/* ------------------------- Components --------------------------- */
 import ScenePreview from '../../pages/home/scenes/ScenePreview'
 import Loader from '../../core/loader/Loader'
 import ErrorMessage from '../../core/error/ErrorMessage'
 
-/* Display a list of scenes */
+/* Display a list of scene previews */
 const LevelSelection = () => {
   // Configure API
   const baseURL = import.meta.env.VITE_REACT_APP_API_URL
@@ -29,6 +29,7 @@ const LevelSelection = () => {
           level has a unique puzzle, different difficulty, and hidden characters
           waiting to be found.
         </p>
+
         {/* Show loading spinner while fetching the data */}
         {isLoading && (
           <Loader

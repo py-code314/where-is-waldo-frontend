@@ -1,6 +1,6 @@
-/* ===================
-   JOSH COMEAU'S RESET 
-   =================== */
+/* =========================================================
+                       JOSH COMEAU'S RESET 
+          ========================================================= */
 
 /* Use a more-intuitive box-sizing model */
 *,
@@ -68,13 +68,14 @@ a {
   color: var(--clr-black, black);
 }
 
-/* ===================
-   END OF RESET 
-   =================== */
+/* =========================================================
+                               END OF RESET 
+          ========================================================= */
 
 /* Declare custom fonts */
 
-/* Playfair Display */
+/*------------------------- Playfair Display ---------------------- */
+
 @font-face {
   font-family: 'Playfair Display';
   src:
@@ -134,7 +135,7 @@ a {
   font-display: swap;
 }
 
-/* Montserrat */
+/*-------------------------- Montserrat ----------------------------*/
 
 @font-face {
   font-family: 'Montserrat';
@@ -216,7 +217,8 @@ a {
   font-display: swap;
 }
 
-/* Roboto Mono */
+/*----------------------------- Roboto Mono ------------------------*/
+
 @font-face {
   font-family: 'Roboto Mono';
   src:
@@ -267,7 +269,8 @@ a {
   font-display: swap;
 }
 
-/* CSS variables */
+/*------------------------ CSS variables ---------------------------*/
+
 :root {
   /* Core units
   ============== */
@@ -406,7 +409,6 @@ a {
 #root {
   min-height: 100svh;
   font-family: var(--ff-primary);
-  /* font-size: var(--fs-18, 1.125rem); */
   display: flex;
   flex-direction: column;
 }

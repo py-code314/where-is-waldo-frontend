@@ -1,11 +1,11 @@
-/* -------------------- Styles -------------------- */
+/* -------------------------- Styles ------------------------------ */
 import styles from './Dropdown.module.css'
-/* -------------------- Hooks -------------------- */
+/* --------------------------- Hooks ------------------------------ */
 import { useCallback, useContext } from 'react'
-/* -------------------- Context -------------------- */
+/* -------------------------- Context ----------------------------- */
 import { SceneDataContext } from '../../../../contexts/game-scene/SceneDataContext'
 import { GameContext } from '../../../../contexts/game/GameContext'
-/* -------------------- Components -------------------- */
+/* ------------------------- Components --------------------------- */
 import Button from '../../button/Button'
 
 /* Display character options list for the player to select */
@@ -43,6 +43,7 @@ const Dropdown = ({
         }}
         ref={dropdownRef}>
         <li className={styles.select}>Who is this?</li>
+        
         {sceneCharacters.map((character) => {
           return (
             /* Disable character button to prevent selecting the same character after the match */

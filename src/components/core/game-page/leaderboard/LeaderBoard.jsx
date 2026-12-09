@@ -1,21 +1,22 @@
-/* -------------------- Styles -------------------- */
+/* ------------------------- Styles ------------------------------- */
 import styles from './LeaderBoard.module.css'
-/* -------------------- Loaders -------------------- */
+/* ------------------------- Loaders ------------------------------ */
 import bouncingCircles from '../../../../assets/loaders/bouncing-circles.svg'
 /* ------------------------- Hooks -------------------------------- */
 import { useContext } from 'react'
 import { useParams } from 'react-router'
 import { useFetchData } from '../../../../hooks/useFetchData'
-/* -------------------- Context -------------------- */
+/* ------------------------ Context ------------------------------- */
 import { GameContext } from '../../../../contexts/game/GameContext'
-/* -------------------- Components -------------------- */
+/* ----------------------- Components ----------------------------- */
 import ErrorMessage from '../../error/ErrorMessage'
 import Loader from '../../loader/Loader'
-/* ------------------------- Functions -------------------------------- */
+/* ------------------------- Functions ---------------------------- */
 import { format } from 'date-fns'
 import { formatDuration } from '../../../../utils'
 
 const LeaderBoard = () => {
+  // Params
   let { sceneId } = useParams()
   sceneId = Number(sceneId)
 
@@ -26,12 +27,10 @@ const LeaderBoard = () => {
   const baseURL = import.meta.env.VITE_REACT_APP_API_URL
   const leaderBoardEndpoint = `${baseURL}/scenes/${sceneId}/leaderboard`
 
-  // Get scenes data
+  // Get scores data
   let { data, isLoading, error } = useFetchData(leaderBoardEndpoint, {
     isNewScore,
   })
-  // console.log("🚀 ~ LeaderBoard ~ error:", error)
-  // console.log('🚀 ~ LeaderBoard ~ data:', data)
 
   return (
     <>
@@ -55,6 +54,7 @@ const LeaderBoard = () => {
         {data?.rankedTopScores.length > 0 ? (
           <table className={styles.table}>
             <caption>Top 10 Scores of the Game</caption>
+
             <thead>
               <tr>
                 <th>Rank</th>
@@ -63,6 +63,7 @@ const LeaderBoard = () => {
                 <th>Date</th>
               </tr>
             </thead>
+
             <tbody>
               {data.rankedTopScores.map((topScore) => (
                 <tr key={topScore.id} className={styles.row}>

@@ -1,25 +1,24 @@
-/* -------------------- Styles -------------------- */
+/* -------------------------- Styles ------------------------------ */
 import styles from './SubmitForm.module.css'
-/* ---------------------- Icons ---------------------------------- */
+/* -------------------------- Icons ------------------------------- */
 import errorIcon from '../../../assets/icons/icon-error.svg'
-/* ---------------------- Hooks ------------------------------ */
+/* -------------------------- Hooks ------------------------------- */
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
-/* ---------------------- Context ------------------------------ */
+/* ------------------------- Context ------------------------------ */
 import { GameContext } from '../../../contexts/game/GameContext'
 /* ---------------------- Components ------------------------------ */
 import Button from '../../core/button/Button.jsx'
-/* ---------------------- Functions ------------------------------ */
+/* ----------------------- Functions ------------------------------ */
 import { validateForm } from '../../../utils/index.js'
 /* -------------------- Data -------------------- */
 import { ERROR_MESSAGES } from '../../../errors/errorMessages.js'
 
-/* Submit form component */
 const SubmitForm = ({
   setSubmitErrorMsg,
   handleCloseModal,
   scrollToElement,
 }) => {
-  // Ref
+  // Refs
   const nameInputRef = useRef(null)
   // Context
   const { sessionId, setIsNewScore, leaderBoardRef, setCurrentRank } =
@@ -57,10 +56,10 @@ const SubmitForm = ({
       e.preventDefault()
       setErrorMsgs('')
 
+      // Make sure name input is not empty
       const isValid = validateForm(formData, setValidFormData, setErrorMsgs)
 
       if (isValid) {
-        // console.log('name is valid')
         try {
           const response = await fetch(scoreEndpoint, {
             method: 'POST',
@@ -71,15 +70,15 @@ const SubmitForm = ({
           })
 
           const data = await response.json()
-          // console.log('🚀 ~ GameCompleteModal ~ data:', data)
 
           if (!response.ok) {
+            // Backend error message
             const backendMsg =
               Array.isArray(data?.errors) && data.errors.length > 0
                 ? data.errors[0].msg
                 : data?.errorCode
 
-            // User friendly error message
+            // Change technical backend error message into user friendly error message
             const errorMsg =
               ERROR_MESSAGES[backendMsg] ||
               'An unexpected error occurred. Please try again.'
@@ -94,10 +93,10 @@ const SubmitForm = ({
             handleCloseModal()
             scrollToElement(leaderBoardRef)
 
-            /* Changing state so that LeaderBoard component re-renders and the latest game score shows up in the list */
+            /* Changing state so that LeaderBoard component re-renders
+             and the latest game score shows up in the list */
             setIsNewScore(true)
 
-            // setCurrentRank(4)
             setCurrentRank(data.currentRank)
           }
         } catch (err) {
@@ -158,6 +157,7 @@ const SubmitForm = ({
             </div>
           )}
         </div>
+
         {/* Submit button */}
         <Button className="saveBtn" title="Save" type="submit">
           Save to Leaderboard

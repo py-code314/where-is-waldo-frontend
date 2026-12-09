@@ -1,12 +1,12 @@
-/* -------------------- Styles -------------------- */
+/* ------------------------- Styles ------------------------------- */
 import './index.css'
-/* -------------------- Components -------------------- */
+/* ------------------------ Components ---------------------------- */
 import { StrictMode } from 'react'
 import { RouterProvider } from 'react-router'
-/* -------------------- Functions -------------------- */
+/* ------------------------ Functions ----------------------------- */
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter } from 'react-router'
-/* -------------------- Routes -------------------- */
+/* -------------------------- Routes ------------------------------ */
 import routes from './routes/routes.jsx'
 
 const root = document.getElementById('root')
@@ -17,5 +17,5 @@ const router = createBrowserRouter(routes)
 createRoot(root).render(
   <StrictMode>
     <RouterProvider router={router} />
-  </StrictMode>,
+  </StrictMode>
 )

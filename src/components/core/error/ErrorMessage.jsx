@@ -1,9 +1,9 @@
-/* -------------------- Styles -------------------- */
+/* -------------------------- Styles ------------------------------ */
 import styles from './ErrorMessage.module.css'
-/* -------------------- Icons -------------------- */
+/* -------------------------- Icons ------------------------------- */
 import errorIcon from '../../../assets/icons/icon-error-6.svg'
 import backIcon from '../../../assets/icons/icon-back.svg'
-/* -------------------- Components -------------------- */
+/* ------------------------- Components --------------------------- */
 import { Link } from 'react-router'
 
 /* Component to display error message when fetching data fails */
@@ -21,13 +21,16 @@ const ErrorMessage = ({ error }) => {
               height={70}
             />
           </div>
+
           {/* Show error info */}
           <div className={styles.errorInfo}>
             <p className={styles.errorStatus}>{error.status}</p>
             <p className={styles.errorTitle}>{error.title}</p>
           </div>
         </div>
+        
         <p className={styles.errorMsg}>{error.message}</p>
+
         {/* Back to Home link  */}
         <Link className={styles.homeLink} to={'/home'}>
           <img

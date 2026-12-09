@@ -1,33 +1,36 @@
 .footer {
   display: flex;
   flex-direction: column;
-  text-align: center;
   gap: clamp(var(--space-8, 0.5rem), 0.357rem + 0.714vw, var(--space-16, 1rem));
+
   padding: clamp(
       var(--space-8, 0.5rem),
       0.357rem + 0.714vw,
       var(--space-16, 1rem)
     )
     clamp(var(--space-16, 1rem), 0.714rem + 1.429vw, var(--space-32, 2rem));
-  color: var(--clr-text-muted, silver);
   background-color: var(--clr-accent-2, midnightblue);
+
+  color: var(--clr-text-muted, silver);
+  text-align: center;
 }
 
 .footerList {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  font-weight: 500;
-}
 
-.footerList li {
-  flex: 1;
+  font-weight: 500;
 }
 
 .footerList ul {
   display: flex;
   align-items: center;
   justify-content: space-around;
+}
+
+.footerList li {
+  flex: 1;
 }
 
 .footerItem,
@@ -58,4 +61,3 @@ hr {
     flex-direction: column;
   }
 }
-    

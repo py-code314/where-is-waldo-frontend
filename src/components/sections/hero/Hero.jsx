@@ -1,7 +1,7 @@
-/* -------------------- Styles -------------------- */
+/* -------------------------- Styles ------------------------------ */
 import styles from './Hero.module.css'
 
-/* Display Hero section */
+
 const Hero = () => {
   return (
     <>

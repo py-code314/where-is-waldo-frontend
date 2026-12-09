@@ -1,24 +1,27 @@
-/* -------------------- Styles -------------------- */
+/* -------------------------- Styles ------------------------------ */
 import styles from './Header.module.css'
-/* -------------------- Images -------------------- */
+/* -------------------------- Images ------------------------------ */
 import wallyImg from '../../../assets/images/wally-waving.webp'
-/* -------------------- Components -------------------- */
-// import { Link } from 'react-router'
+/* ------------------------- Components --------------------------- */
 import Navbar from '../navbar/Navbar'
 
-/* Component for header */
 const Header = () => {
   return (
     <header className={styles.header}>
-      {/* <title>Where&apos;s Wally</title> */}
-
-      <div  className={styles.titleContainer}>
+      <div className={styles.titleContainer}>
         {/* Logo  */}
-        <img className={styles.wallyImg} src={wallyImg} alt="" width={70} height={50} />
+        <img
+          className={styles.wallyImg}
+          src={wallyImg}
+          alt=""
+          width={70}
+          height={50}
+        />
+
         {/* Title */}
         <h1 className={styles.title}>
-          <span className={styles.titlePrefix}>where is</span> <span className={styles.titleMain}>Wally</span>
-     
+          <span className={styles.titlePrefix}>where is</span>{' '}
+          <span className={styles.titleMain}>Wally</span>
         </h1>
       </div>
 

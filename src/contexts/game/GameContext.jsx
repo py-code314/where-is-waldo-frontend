@@ -1,3 +1,4 @@
+/* --------------------------- Hooks ------------------------------ */
 import { createContext } from 'react'
 
 /* Context for active game  */

@@ -1,8 +1,11 @@
+/* --------------------------- Hooks ------------------------------ */
 import { useState, useEffect } from 'react'
 
 export const useFetchData = (url, options = {}) => {
   // Refetch data if value changes
-  const {isNewScore} = options
+  const { isNewScore } = options
+
+  // State
   const [isLoading, setIsLoading] = useState(true)
   const [data, setData] = useState(null)
   const [error, setError] = useState(null)
@@ -18,15 +21,18 @@ export const useFetchData = (url, options = {}) => {
       setError(null)
       try {
         const response = await fetch(url, { signal })
-        /* Catch 301, 400, 404, 403, 500, etc */
+        // Catch 301, 400, 404, 403, 500, etc
         if (!response.ok) {
           const errorData = await response.json()
+
           // Show validation errors along with other backend errors
           const isInvalidScene =
             Array.isArray(errorData.errors) && errorData.errors.length > 0
           const errorMsg = isInvalidScene
             ? "The scene you're trying to play doesn't exist. Choose a different game."
             : errorData.errorMsg
+
+          // Throw error with backend error and catch it in 'catch' block
           const error = new Error(
             errorMsg || `HTTP error: Status ${response.status}`
           )

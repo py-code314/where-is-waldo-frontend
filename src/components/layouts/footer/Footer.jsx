@@ -1,13 +1,13 @@
-/* -------------------- Styles -------------------- */
+/* ------------------------- Styles ------------------------------- */
 import styles from '../footer/Footer.module.css'
 
-/* Component to show footer */
 const Footer = () => {
   return (
     <>
       <footer className={styles.footer}>
         {/* Footer list */}
-
+        {/* Use multiple <ul>s for easy styling. Plus a <div> can't be
+         placed inside <ul> or <li> */}
         <ul className={styles.footerList}>
           <li>
             <ul>

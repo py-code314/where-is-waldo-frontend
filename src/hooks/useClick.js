@@ -1,3 +1,4 @@
+/* --------------------------- Hooks ------------------------------ */
 import { useEffect } from 'react'
 
 // Hook to handle clicks outside the component
